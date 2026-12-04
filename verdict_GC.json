@@ -1,20 +1,20 @@
 {
-  "timestamp": "2026-12-04T16:45:01",
+  "timestamp": "2026-12-04T17:00:51",
   "symbol": "GC",
   "display_name": "Gold (GC)",
   "internals_applicable": false,
-  "es_price": null,
-  "es_change": null,
-  "price": null,
-  "change": null,
-  "price_source": "unavailable",
+  "es_price": 3817.5,
+  "es_change": 46.6,
+  "price": 3817.5,
+  "change": 46.6,
+  "price_source": "polygon daily fallback (intraday unavailable)",
   "price_age_s": null,
   "internals_fresh": null,
   "internals_age_s": null,
-  "structure_fresh": false,
-  "structure_source": "unavailable",
-  "long_pct": 0.0,
-  "hold_pct": 100.0,
+  "structure_fresh": true,
+  "structure_source": "polygon daily fallback (intraday unavailable)",
+  "long_pct": 100.0,
+  "hold_pct": 0.0,
   "short_pct": 0.0,
   "signals": [
     {
@@ -22,7 +22,7 @@
       "pillar": "Confluence",
       "verdict": "HOLD",
       "confidence": 0.0,
-      "reason": "no price"
+      "reason": "price 3817.50 not at any VP/fib level (\u00b10.1%)"
     },
     {
       "name": "Breadth",
@@ -41,9 +41,9 @@
     {
       "name": "Structure",
       "pillar": "Structure",
-      "verdict": "HOLD",
-      "confidence": 0.0,
-      "reason": "structure unavailable"
+      "verdict": "LONG",
+      "confidence": 55.0,
+      "reason": "price 3817.50 > prior_close 3770.90 & at 10d swing-high 3819.30 (daily fallback)"
     },
     {
       "name": "SectorDivergence",
@@ -68,14 +68,31 @@
     }
   ],
   "confluence_zones": [],
-  "vp_available": false,
-  "fib_available": false,
+  "vp_available": true,
+  "fib_available": true,
   "config_hash": "d00618625e98",
   "update_freq_seconds": 300,
   "signal_basis": "structure + VP/fib confluence only \u2014 equity internals N/A for this instrument",
   "newsletter_context": "Ter Schure GOLD NEUTRAL (6/25 flip from short-term BEARISH): low may be in at 3959 with positive divergence; prior W-v final-flush target (~4000\u00b1100) reached. Break >4453/4595 without a new low confirms the low is in. GDX W-ii 78-80, then W-iii 110-115.",
   "disclaimer": "Context meter, not a trade trigger. Price breaking structure is the trigger. Confluence/internals inform; they don't fill orders.",
   "guidance": {
-    "active": false
+    "active": true,
+    "direction": "LONG",
+    "threshold": 100,
+    "engine": "confluence",
+    "entry": 3817.5,
+    "stop": 3743.35,
+    "t1": 3991.37,
+    "t2": 4063.51,
+    "R": 74.15,
+    "rr": 2.34,
+    "stop_basis": "confluence",
+    "target_basis": "single-source",
+    "levels_source": "confluence engine",
+    "coarse": false,
+    "grade": "A+",
+    "stop_trace": "confluence x3: fib-cluster 3745.93, vp 3752.04, session-level 3770.9",
+    "t1_trace": "single-source: fib-cluster 3991.37 only",
+    "t2_trace": "confluence x2: fib-cluster 4058.34, vp 4068.67"
   }
 }
