@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-04T16:50:14",
+  "timestamp": "2026-12-06T18:01:43",
   "symbol": "ES",
   "display_name": "S&P 500 (ES)",
   "internals_applicable": true,
@@ -10,19 +10,19 @@
   "price_source": "intraday_levels 'last' (stale \u2014 no fresher IQFeed pull)",
   "price_age_s": null,
   "internals_fresh": false,
-  "internals_age_s": 1905876,
+  "internals_age_s": 2082965,
   "structure_fresh": false,
   "structure_source": "feed/intraday_levels.json (IQFeed @ES# 5m)",
-  "long_pct": 100.0,
+  "long_pct": 0.0,
   "hold_pct": 0.0,
-  "short_pct": 0.0,
+  "short_pct": 100.0,
   "signals": [
     {
       "name": "Confluence",
       "pillar": "Confluence",
-      "verdict": "LONG",
+      "verdict": "SHORT",
       "confidence": 65.0,
-      "reason": "price 7638.00 at 2-method confluence (FIB+TIME+PRICE) near 7632.48 (support)"
+      "reason": "price 7638.00 at 2-method confluence (FIB+TIME+PRICE) near 7639.76 (resistance)"
     },
     {
       "name": "Breadth",
@@ -69,45 +69,45 @@
     {
       "name": "EMA_Context",
       "pillar": "EMA_Context",
-      "verdict": "HOLD",
+      "verdict": "SHORT",
       "confidence": 0.0,
-      "reason": "EMA DARK (VM down/off-hrs) \u2014 context only, non-voting"
+      "reason": "EMA: 9<21 5m \u00b7 15m trend down \u2014 context, NON-VOTING (weight 0)"
     },
     {
       "name": "FVG_Context",
       "pillar": "FVG_Context",
-      "verdict": "HOLD",
+      "verdict": "LONG",
       "confidence": 0.0,
-      "reason": "FVG DARK (VM down/off-hrs) \u2014 context only, non-voting"
+      "reason": "FVG +setup: bull gap 7728.25-7732.75 @ VP HVN, in-trend \u2014 entry 7733.75 stop 7727.75 (far-side=trigger) \u2014 context, NON-VOTING (weight 0)"
     },
     {
       "name": "ICT_Context",
       "pillar": "ICT_Context",
       "verdict": "HOLD",
       "confidence": 0.0,
-      "reason": "ICT DARK (VM down/off-hrs) \u2014 context only, non-voting"
+      "reason": "ICT: bias SHORT \u00b7 untapped buy-side 7314.5 \u00b7 swept 7399.5 + MSS confirmed \u2014 context, NON-VOTING (weight 0)"
     },
     {
       "name": "InsideBar_Context",
       "pillar": "InsideBar_Context",
       "verdict": "HOLD",
       "confidence": 0.0,
-      "reason": "Inside Bar DARK (VM down/off-hrs) \u2014 context only, non-voting"
+      "reason": "Inside Bar: no A+ coil near price \u2014 context, NON-VOTING (weight 0)"
     }
   ],
   "confluence_zones": [
     {
       "method": "FIB",
-      "label": "C4",
-      "price": 7632.48,
-      "dist": -5.52,
+      "label": "C5",
+      "price": 7639.76,
+      "dist": 1.76,
       "vp_timeframe": "daily_swing"
     },
     {
       "method": "TIME+PRICE",
       "label": "coincidence",
-      "price": 7632.48,
-      "dist": -5.52,
+      "price": 7639.76,
+      "dist": 1.76,
       "vp_timeframe": "daily_swing"
     }
   ],
@@ -123,21 +123,21 @@
     "5m": {
       "timeframe": "5m",
       "long_pct": 0.0,
-      "hold_pct": 0.0,
-      "short_pct": 100.0,
-      "price": 7299.5,
+      "hold_pct": 100.0,
+      "short_pct": 0.0,
+      "price": 7305.0,
       "internals_fresh": false,
-      "structure_fresh": true,
-      "structure_source": "polygon ES daily FALLBACK (IQFeed 5m dark: prlctl rc=255: Unable to perform the operation because \"Windows 11\" is not started. This operation can be performed for running virtual machines only.)",
-      "state": "live",
-      "bar_age_min": 0.0,
+      "structure_fresh": false,
+      "structure_source": "IQFeed @ES# 5m (in-guest)",
+      "state": "frozen",
+      "bar_age_min": 2941.7,
       "signals": [
         {
           "name": "Confluence",
           "pillar": "Confluence",
-          "verdict": "SHORT",
-          "confidence": 65.0,
-          "reason": "price 7299.50 at 2-method confluence (FIB+TIME+PRICE) near 7303.28 (resistance)"
+          "verdict": "HOLD",
+          "confidence": 0.0,
+          "reason": "price 7305.00 not at any VP/fib level (\u00b10.1%)"
         },
         {
           "name": "Breadth",
@@ -156,9 +156,9 @@
         {
           "name": "Structure",
           "pillar": "Structure",
-          "verdict": "SHORT",
-          "confidence": 45.0,
-          "reason": "price 7299.50 < prior_close 7411.00 (daily fallback)"
+          "verdict": "HOLD",
+          "confidence": 0.0,
+          "reason": "structure unavailable"
         },
         {
           "name": "SectorDivergence",
@@ -182,43 +182,28 @@
           "reason": "no usable nightly-cache bias"
         }
       ],
-      "confluence_zones": [
-        {
-          "method": "FIB",
-          "label": "C3",
-          "price": 7303.28,
-          "dist": 3.78,
-          "vp_timeframe": "daily_swing"
-        },
-        {
-          "method": "TIME+PRICE",
-          "label": "coincidence",
-          "price": 7303.28,
-          "dist": 3.78,
-          "vp_timeframe": "daily_swing"
-        }
-      ],
+      "confluence_zones": [],
       "vp_available": true,
       "fib_available": true
     },
     "15m": {
       "timeframe": "15m",
-      "long_pct": 0.0,
+      "long_pct": 100.0,
       "hold_pct": 0.0,
-      "short_pct": 100.0,
-      "price": 7299.5,
+      "short_pct": 0.0,
+      "price": 7305.0,
       "internals_fresh": false,
-      "structure_fresh": true,
-      "structure_source": "polygon ES daily FALLBACK (IQFeed 15m dark: prlctl rc=255: Unable to perform the operation because \"Windows 11\" is not started. This operation can be performed for running virtual machines only.)",
+      "structure_fresh": false,
+      "structure_source": "IQFeed @ES# 15m (in-guest)",
       "state": "live",
-      "bar_age_min": 0.0,
+      "bar_age_min": 2941.7,
       "signals": [
         {
           "name": "Confluence",
           "pillar": "Confluence",
-          "verdict": "SHORT",
+          "verdict": "LONG",
           "confidence": 65.0,
-          "reason": "price 7299.50 at 2-method confluence (FIB+TIME+PRICE) near 7303.28 (resistance)"
+          "reason": "price 7305.00 at 2-method confluence (FIB+VP) near 7304.25 (support)"
         },
         {
           "name": "Breadth",
@@ -237,9 +222,9 @@
         {
           "name": "Structure",
           "pillar": "Structure",
-          "verdict": "SHORT",
-          "confidence": 45.0,
-          "reason": "price 7299.50 < prior_close 7411.00 (daily fallback)"
+          "verdict": "HOLD",
+          "confidence": 0.0,
+          "reason": "structure unavailable"
         },
         {
           "name": "SectorDivergence",
@@ -265,17 +250,31 @@
       ],
       "confluence_zones": [
         {
-          "method": "FIB",
-          "label": "C3",
-          "price": 7303.28,
-          "dist": 3.78,
+          "method": "VP",
+          "label": "HVN",
+          "price": 7300.25,
+          "dist": -4.75,
           "vp_timeframe": "daily_swing"
         },
         {
-          "method": "TIME+PRICE",
-          "label": "coincidence",
-          "price": 7303.28,
-          "dist": 3.78,
+          "method": "VP",
+          "label": "HVN",
+          "price": 7312.25,
+          "dist": 7.25,
+          "vp_timeframe": "daily_swing"
+        },
+        {
+          "method": "VP",
+          "label": "LVN",
+          "price": 7304.25,
+          "dist": -0.75,
+          "vp_timeframe": "daily_swing"
+        },
+        {
+          "method": "FIB",
+          "label": "C6",
+          "price": 7303.39,
+          "dist": -1.61,
           "vp_timeframe": "daily_swing"
         }
       ],
@@ -287,19 +286,19 @@
       "long_pct": 0.0,
       "hold_pct": 0.0,
       "short_pct": 100.0,
-      "price": 7299.5,
+      "price": 7305.0,
       "internals_fresh": false,
-      "structure_fresh": true,
-      "structure_source": "polygon ES daily FALLBACK (IQFeed 60m dark: prlctl rc=255: Unable to perform the operation because \"Windows 11\" is not started. This operation can be performed for running virtual machines only.)",
+      "structure_fresh": false,
+      "structure_source": "IQFeed @ES# 60m (in-guest)",
       "state": "live",
-      "bar_age_min": 0.0,
+      "bar_age_min": 2941.7,
       "signals": [
         {
           "name": "Confluence",
           "pillar": "Confluence",
           "verdict": "SHORT",
-          "confidence": 65.0,
-          "reason": "price 7299.50 at 2-method confluence (FIB+TIME+PRICE) near 7303.28 (resistance)"
+          "confidence": 30.0,
+          "reason": "price 7305.00 at 1-method confluence (FIB) near 7308.95 (resistance)"
         },
         {
           "name": "Breadth",
@@ -318,9 +317,9 @@
         {
           "name": "Structure",
           "pillar": "Structure",
-          "verdict": "SHORT",
-          "confidence": 45.0,
-          "reason": "price 7299.50 < prior_close 7411.00 (daily fallback)"
+          "verdict": "HOLD",
+          "confidence": 0.0,
+          "reason": "structure unavailable"
         },
         {
           "name": "SectorDivergence",
@@ -347,16 +346,9 @@
       "confluence_zones": [
         {
           "method": "FIB",
-          "label": "C3",
-          "price": 7303.28,
-          "dist": 3.78,
-          "vp_timeframe": "daily_swing"
-        },
-        {
-          "method": "TIME+PRICE",
-          "label": "coincidence",
-          "price": 7303.28,
-          "dist": 3.78,
+          "label": "C12",
+          "price": 7308.95,
+          "dist": 3.95,
           "vp_timeframe": "daily_swing"
         }
       ],
@@ -368,7 +360,7 @@
       "long_pct": 0.0,
       "hold_pct": 0.0,
       "short_pct": 100.0,
-      "price": 7299.5,
+      "price": 7305.0,
       "internals_fresh": false,
       "structure_fresh": true,
       "structure_source": "polygon ES daily",
@@ -380,7 +372,7 @@
           "pillar": "Confluence",
           "verdict": "SHORT",
           "confidence": 65.0,
-          "reason": "price 7299.50 at 2-method confluence (FIB+TIME+PRICE) near 7303.28 (resistance)"
+          "reason": "price 7305.00 at 2-method confluence (FIB+TIME+PRICE) near 7308.05 (resistance)"
         },
         {
           "name": "Breadth",
@@ -401,7 +393,7 @@
           "pillar": "Structure",
           "verdict": "SHORT",
           "confidence": 45.0,
-          "reason": "price 7299.50 < prior_close 7411.00 (daily fallback)"
+          "reason": "price 7305.00 < prior_close 7415.50 (daily fallback)"
         },
         {
           "name": "SectorDivergence",
@@ -428,16 +420,16 @@
       "confluence_zones": [
         {
           "method": "FIB",
-          "label": "C3",
-          "price": 7303.28,
-          "dist": 3.78,
+          "label": "C4",
+          "price": 7308.05,
+          "dist": 3.05,
           "vp_timeframe": "daily_swing"
         },
         {
           "method": "TIME+PRICE",
           "label": "coincidence",
-          "price": 7303.28,
-          "dist": 3.78,
+          "price": 7308.05,
+          "dist": 3.05,
           "vp_timeframe": "daily_swing"
         }
       ],
@@ -447,22 +439,22 @@
   },
   "guidance": {
     "active": true,
-    "direction": "LONG",
+    "direction": "SHORT",
     "threshold": 100,
     "engine": "confluence",
     "entry": 7638.0,
-    "stop": 7538.91,
-    "t1": 7869.81,
-    "t2": 7985.05,
-    "R": 99.09,
-    "rr": 2.34,
+    "stop": 7760.26,
+    "t1": 7399.61,
+    "t2": 7306.65,
+    "R": 122.26,
+    "rr": 1.95,
     "stop_basis": "confluence",
     "target_basis": "confluence",
     "levels_source": "confluence engine",
     "coarse": false,
-    "grade": "A+",
-    "stop_trace": "confluence x3: fib-cluster 7510.23, vp 7577.94, session-level 7581.5",
-    "t1_trace": "confluence x2: vp 7849.91, fib-cluster 7889.71",
-    "t2_trace": "single-source: fib-cluster 7985.05 only"
+    "grade": "A",
+    "stop_trace": "confluence x2: fib-cluster 7734.22, vp 7751.01",
+    "t1_trace": "confluence x3: vp 7380.14, fib-cluster 7386.43, swing-pivot 7432.25",
+    "t2_trace": "confluence x2: swing-pivot 7305.25, fib-cluster 7308.05"
   }
 }
