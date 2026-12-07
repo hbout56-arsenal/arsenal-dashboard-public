@@ -1,41 +1,41 @@
 {
-  "generated_at": "2026-12-06T22:46:04",
+  "generated_at": "2026-12-06T22:51:13",
   "feed_status": "LIVE",
   "standing_down": true,
   "standing_down_note": "outside killzone \u2014 standing down (feed is LIVE, just no ICT window)",
-  "last_bar_ts": "2026-12-06T22:40:00 ET",
-  "price": 7289.75,
+  "last_bar_ts": "2026-12-06T22:45:00 ET",
+  "price": 7291.75,
   "bias": "SHORT",
   "untapped_pools_near": [
     {
       "kind": "sell-side",
       "price": 7285.75,
-      "dist_pts": 4.0
-    },
-    {
-      "kind": "sell-side",
-      "price": 7281.0,
-      "dist_pts": 8.75
+      "dist_pts": 6.0
     },
     {
       "kind": "buy-side",
       "price": 7299.25,
-      "dist_pts": 9.5
+      "dist_pts": 7.5
     },
     {
       "kind": "buy-side",
       "price": 7301.5,
-      "dist_pts": 11.75
+      "dist_pts": 9.75
+    },
+    {
+      "kind": "sell-side",
+      "price": 7281.0,
+      "dist_pts": 10.75
     },
     {
       "kind": "buy-side",
       "price": 7307.25,
-      "dist_pts": 17.5
+      "dist_pts": 15.5
     },
     {
       "kind": "sell-side",
       "price": 7264.0,
-      "dist_pts": 25.75
+      "dist_pts": 27.75
     }
   ],
   "swept_recent": [
@@ -84,14 +84,14 @@
     {
       "kind": "buy-side",
       "price": 7391.0,
-      "ts": "2026-12-02T18:15:00",
+      "ts": "2026-12-02T18:20:00",
       "dir": "bear",
       "mss": 7406.75
     },
     {
       "kind": "buy-side",
-      "price": 7397.75,
-      "ts": "2026-12-02T18:05:00",
+      "price": 7391.0,
+      "ts": "2026-12-02T18:15:00",
       "dir": "bear",
       "mss": 7406.75
     }
@@ -157,8 +157,8 @@
     "RAW": {
       "n_trades": 1261,
       "n_matured": 700,
-      "n_matured_all": 1173,
-      "dedup": "INDEPENDENT setups only: 700 of 1173 matured (224 duplicate, 249 correlated removed)",
+      "n_matured_all": 1174,
+      "dedup": "INDEPENDENT setups only: 701 of 1174 matured (224 duplicate, 249 correlated removed)",
       "win_rate": 43.1,
       "net_points_total": 619.27,
       "net_points_expectancy": 0.88,
@@ -166,7 +166,17 @@
       "stopout_rate": 54.6,
       "profit_factor": 1.28,
       "avg_R": 6.79,
-      "status": "n>=30, edge unconfirmed"
+      "status": "VALIDATED (n>=30, CI>0)",
+      "exp_ci": [
+        0.11,
+        1.69
+      ],
+      "status_class": "proven",
+      "n_raw_rows": 1261,
+      "n_matured_old": 1173,
+      "n_duplicate": 224,
+      "n_correlated": 249,
+      "n_independent": 700
     },
     "FILTERED": {
       "n_trades": 5,
@@ -180,7 +190,17 @@
       "stopout_rate": 50.0,
       "profit_factor": 5.9,
       "avg_R": 8.68,
-      "status": "DESCRIPTIVE \u2014 n<30, not validated"
+      "status": "DESCRIPTIVE \u2014 n<30, not validated",
+      "exp_ci": [
+        -2.48,
+        16.9
+      ],
+      "status_class": "descriptive",
+      "n_raw_rows": 5,
+      "n_matured_old": 4,
+      "n_duplicate": 0,
+      "n_correlated": 0,
+      "n_independent": 4
     },
     "OFF_KILLZONE": {
       "n_trades": 2,
@@ -199,5 +219,12 @@
   },
   "metric": "net_points",
   "note": "3 pre-registered tracks (RAW control vs FILTERED full-ICT INSIDE killzone vs OFF_KILLZONE full-ICT OUTSIDE killzone) \u2014 anti multiple-comparison across 3. ICT validation is usually screenshot-based + discretionary hindsight; this measures it properly on net points. FILTERED must beat RAW past n>=30 before any vote; OFF_KILLZONE is the control on the killzone time-filter.",
-  "disclaimer": "SIMULATED ICT sequenced-chain \u2014 descriptive, NOT a signal. A step out of order = no setup. Trigger is PRICE breaking the swept wick (invalidation) / the MSS close / the FVG entry \u2014 NOT the pattern's existence. NET POINTS; DESCRIPTIVE until n>=30 per mode. RAW=control, FILTERED=full-ICT tested-for-edge. Separate from my_trades_inbox.txt."
+  "disclaimer": "SIMULATED ICT sequenced-chain \u2014 descriptive, NOT a signal. A step out of order = no setup. Trigger is PRICE breaking the swept wick (invalidation) / the MSS close / the FVG entry \u2014 NOT the pattern's existence. NET POINTS; DESCRIPTIVE until n>=30 per mode. RAW=control, FILTERED=full-ICT tested-for-edge. Separate from my_trades_inbox.txt.",
+  "rescored_at": "2026-12-06T22:51:35",
+  "rescored_in_place": true,
+  "rescore_note": "stats computed on INDEPENDENT setups only; correlated/duplicate entries excluded (Dispatch 21 scoring-integrity fix). n_raw_rows vs n_independent shows the prior inflation.",
+  "dedup": {
+    "entry_tol_pts": 0.25,
+    "window_bars": 2
+  }
 }
