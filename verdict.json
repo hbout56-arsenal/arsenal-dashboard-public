@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-07T04:59:47",
+  "timestamp": "2026-12-07T05:06:35",
   "symbol": "ES",
   "display_name": "S&P 500 (ES)",
   "internals_applicable": true,
@@ -8,9 +8,9 @@
   "price": 7310.0,
   "change": null,
   "price_source": "ema_state 5m (IQFeed @ES#, freshest)",
-  "price_age_s": 336,
+  "price_age_s": 498,
   "internals_fresh": false,
-  "internals_age_s": 2122448,
+  "internals_age_s": 2122856,
   "structure_fresh": false,
   "structure_source": "feed/intraday_levels.json (IQFeed @ES# 5m)",
   "long_pct": 100.0,
@@ -85,7 +85,7 @@
       "pillar": "ICT_Context",
       "verdict": "HOLD",
       "confidence": 0.0,
-      "reason": "ICT: bias LONG \u00b7 untapped sell-side 7294.25 \u00b7 swept 7317.75 + MSS confirmed \u2014 context, NON-VOTING (weight 0)"
+      "reason": "ICT standing down \u2014 outside killzone \u2014 context only, non-voting"
     },
     {
       "name": "InsideBar_Context",
@@ -125,19 +125,19 @@
       "long_pct": 0.0,
       "hold_pct": 0.0,
       "short_pct": 100.0,
-      "price": 7310.75,
+      "price": 7309.25,
       "internals_fresh": false,
       "structure_fresh": true,
       "structure_source": "IQFeed @ES# 5m (in-guest)",
       "state": "live",
-      "bar_age_min": 9.8,
+      "bar_age_min": 6.6,
       "signals": [
         {
           "name": "Confluence",
           "pillar": "Confluence",
           "verdict": "SHORT",
-          "confidence": 30.0,
-          "reason": "price 7310.75 at 1-method confluence (VP) near 7311.94 (resistance)"
+          "confidence": 65.0,
+          "reason": "price 7309.25 at 2-method confluence (FIB+VP) near 7311.94 (resistance)"
         },
         {
           "name": "Breadth",
@@ -187,21 +187,28 @@
           "method": "VP",
           "label": "POC",
           "price": 7311.94,
-          "dist": 1.19,
+          "dist": 2.69,
           "vp_timeframe": "daily_swing"
         },
         {
           "method": "VP",
           "label": "HVN",
           "price": 7311.94,
-          "dist": 1.19,
+          "dist": 2.69,
           "vp_timeframe": "daily_swing"
         },
         {
           "method": "VP",
           "label": "LVN",
           "price": 7315.25,
-          "dist": 4.5,
+          "dist": 6.0,
+          "vp_timeframe": "daily_swing"
+        },
+        {
+          "method": "FIB",
+          "label": "C26",
+          "price": 7302.56,
+          "dist": -6.69,
           "vp_timeframe": "daily_swing"
         }
       ],
@@ -210,22 +217,22 @@
     },
     "15m": {
       "timeframe": "15m",
-      "long_pct": 0.0,
+      "long_pct": 100.0,
       "hold_pct": 0.0,
-      "short_pct": 100.0,
-      "price": 7311.5,
+      "short_pct": 0.0,
+      "price": 7309.25,
       "internals_fresh": false,
       "structure_fresh": true,
       "structure_source": "IQFeed @ES# 15m (in-guest)",
       "state": "live",
-      "bar_age_min": 14.8,
+      "bar_age_min": 6.6,
       "signals": [
         {
           "name": "Confluence",
           "pillar": "Confluence",
-          "verdict": "SHORT",
+          "verdict": "LONG",
           "confidence": 30.0,
-          "reason": "price 7311.50 at 1-method confluence (VP) near 7314.10 (resistance)"
+          "reason": "price 7309.25 at 1-method confluence (VP) near 7305.38 (support)"
         },
         {
           "name": "Breadth",
@@ -275,14 +282,14 @@
           "method": "VP",
           "label": "HVN",
           "price": 7314.1,
-          "dist": 2.6,
+          "dist": 4.85,
           "vp_timeframe": "daily_swing"
         },
         {
           "method": "VP",
           "label": "LVN",
           "price": 7305.38,
-          "dist": -6.12,
+          "dist": -3.87,
           "vp_timeframe": "daily_swing"
         }
       ],
@@ -291,22 +298,22 @@
     },
     "60m": {
       "timeframe": "60m",
-      "long_pct": 100.0,
+      "long_pct": 0.0,
       "hold_pct": 0.0,
-      "short_pct": 0.0,
-      "price": 7298.75,
+      "short_pct": 100.0,
+      "price": 7309.25,
       "internals_fresh": false,
-      "structure_fresh": false,
+      "structure_fresh": true,
       "structure_source": "IQFeed @ES# 60m (in-guest)",
       "state": "live",
-      "bar_age_min": 59.8,
+      "bar_age_min": 6.6,
       "signals": [
         {
           "name": "Confluence",
           "pillar": "Confluence",
-          "verdict": "LONG",
+          "verdict": "SHORT",
           "confidence": 30.0,
-          "reason": "price 7298.75 at 1-method confluence (VP) near 7296.82 (support)"
+          "reason": "price 7309.25 at 1-method confluence (FIB) near 7314.03 (resistance)"
         },
         {
           "name": "Breadth",
@@ -327,7 +334,7 @@
           "pillar": "Structure",
           "verdict": "HOLD",
           "confidence": 0.0,
-          "reason": "structure unavailable"
+          "reason": "daily structure missing prior_close"
         },
         {
           "name": "SectorDivergence",
@@ -353,10 +360,10 @@
       ],
       "confluence_zones": [
         {
-          "method": "VP",
-          "label": "LVN",
-          "price": 7296.82,
-          "dist": -1.93,
+          "method": "FIB",
+          "label": "C12",
+          "price": 7314.03,
+          "dist": 4.78,
           "vp_timeframe": "daily_swing"
         }
       ],
@@ -368,7 +375,7 @@
       "long_pct": 100.0,
       "hold_pct": 0.0,
       "short_pct": 0.0,
-      "price": 7310.5,
+      "price": 7308.5,
       "internals_fresh": false,
       "structure_fresh": true,
       "structure_source": "polygon ES daily",
@@ -380,7 +387,7 @@
           "pillar": "Confluence",
           "verdict": "LONG",
           "confidence": 65.0,
-          "reason": "price 7310.50 at 2-method confluence (FIB+TIME+PRICE) near 7308.05 (support)"
+          "reason": "price 7308.50 at 2-method confluence (FIB+TIME+PRICE) near 7308.05 (support)"
         },
         {
           "name": "Breadth",
@@ -401,7 +408,7 @@
           "pillar": "Structure",
           "verdict": "LONG",
           "confidence": 45.0,
-          "reason": "price 7310.50 > prior_close 7305.00 (daily fallback)"
+          "reason": "price 7308.50 > prior_close 7305.00 (daily fallback)"
         },
         {
           "name": "SectorDivergence",
@@ -430,14 +437,14 @@
           "method": "FIB",
           "label": "C4",
           "price": 7308.05,
-          "dist": -2.45,
+          "dist": -0.45,
           "vp_timeframe": "daily_swing"
         },
         {
           "method": "TIME+PRICE",
           "label": "coincidence",
           "price": 7308.05,
-          "dist": -2.45,
+          "dist": -0.45,
           "vp_timeframe": "daily_swing"
         }
       ],
