@@ -1,28 +1,28 @@
 {
-  "timestamp": "2026-12-06T23:55:13",
+  "timestamp": "2026-12-07T00:02:19",
   "symbol": "CL",
   "display_name": "Crude Oil (CL)",
   "internals_applicable": false,
-  "es_price": 84.39,
-  "es_change": 1.19,
-  "price": 84.39,
-  "change": 1.19,
+  "es_price": 84.22,
+  "es_change": 1.02,
+  "price": 84.22,
+  "change": 1.02,
   "price_source": "IQFeed HIX @CL# 5m (in-guest)",
   "price_age_s": null,
   "internals_fresh": null,
   "internals_age_s": null,
-  "structure_fresh": true,
+  "structure_fresh": false,
   "structure_source": "IQFeed HIX @CL# 5m (in-guest)",
-  "long_pct": 0.0,
-  "hold_pct": 41.5,
-  "short_pct": 58.5,
+  "long_pct": 100.0,
+  "hold_pct": 0.0,
+  "short_pct": 0.0,
   "signals": [
     {
       "name": "Confluence",
       "pillar": "Confluence",
-      "verdict": "SHORT",
-      "confidence": 65.0,
-      "reason": "price 84.39 at 2-method confluence (FIB+TIME+PRICE) near 84.44 (resistance)"
+      "verdict": "LONG",
+      "confidence": 30.0,
+      "reason": "price 84.22 at 1-method confluence (VP) near 84.17 (support)"
     },
     {
       "name": "Breadth",
@@ -41,9 +41,9 @@
     {
       "name": "Structure",
       "pillar": "Structure",
-      "verdict": "LONG",
-      "confidence": 45.0,
-      "reason": "price 84.39 > prior_close 83.20 (daily fallback)"
+      "verdict": "HOLD",
+      "confidence": 0.0,
+      "reason": "structure unavailable"
     },
     {
       "name": "SectorDivergence",
@@ -69,17 +69,10 @@
   ],
   "confluence_zones": [
     {
-      "method": "FIB",
-      "label": "C4",
-      "price": 84.44,
-      "dist": 0.05,
-      "vp_timeframe": "daily_swing"
-    },
-    {
-      "method": "TIME+PRICE",
-      "label": "coincidence",
-      "price": 84.44,
-      "dist": 0.05,
+      "method": "VP",
+      "label": "HVN",
+      "price": 84.17,
+      "dist": -0.05,
       "vp_timeframe": "daily_swing"
     }
   ],
@@ -91,6 +84,23 @@
   "newsletter_context": "Ter Schure BRENT/WTIC NEUTRAL: W-5/c reached 74-76/68-75 target, no reversal signal yet; downside risk limited, favors eventual upside. Watch washout+reversal.",
   "disclaimer": "Context meter, not a trade trigger. Price breaking structure is the trigger. Confluence/internals inform; they don't fill orders.",
   "guidance": {
-    "active": false
+    "active": true,
+    "direction": "LONG",
+    "threshold": 100,
+    "engine": "confluence",
+    "entry": 84.22,
+    "stop": 80.78,
+    "t1": 90.0,
+    "t2": 94.22,
+    "R": 3.44,
+    "rr": 1.68,
+    "stop_basis": "confluence",
+    "target_basis": "confluence",
+    "levels_source": "confluence engine",
+    "coarse": false,
+    "grade": "A",
+    "stop_trace": "confluence x2: vp 80.64, fib-cluster 81.61",
+    "t1_trace": "confluence x2: fib-cluster 89.53, vp 90.46",
+    "t2_trace": "confluence x2: fib-cluster 94.05, vp 94.38"
   }
 }
