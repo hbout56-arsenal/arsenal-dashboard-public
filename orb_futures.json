@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T14:43:53.499648Z",
+  "generated_at": "2026-12-18T14:54:07.436929Z",
   "status": "SHADOW / INFORMATIONAL / DELAYED \u2014 NOT loaded, A+ not validated",
   "sessions": {
     "MES": "2026-12-17",
@@ -13,7 +13,7 @@
     "MGC",
     "MCL"
   ],
-  "raw_triggers": 2,
+  "raw_triggers": 3,
   "aplus_triggers": 1,
   "correlation_flag": "MES & MNQ both LONG \u2014 ~85-90% correlated, count as ONE risk.",
   "half_day_flag": false,
@@ -134,6 +134,64 @@
       },
       "delayed": "DELAYED ~10-15min \u2014 context, confirm the break on your live ToS feed.",
       "session_date": "2026-12-17"
+    },
+    {
+      "micro": "MGC",
+      "data": "GC",
+      "side": "SHORT",
+      "trigger_time": "09:40",
+      "trigger_price": 3647.89990234375,
+      "vol_mult": 3.19,
+      "or_high": 3676.0,
+      "or_low": 3651.8,
+      "or_window_et": "08:20-08:50",
+      "or_window_flag": "COMEX pit open (assumption-under-test)",
+      "raw": true,
+      "aplus": false,
+      "fails": [
+        "regime"
+      ],
+      "filters": {
+        "trend": {
+          "pass": true,
+          "detail": {
+            "bias": "SHORT",
+            "verdict": "CORRECTIVE_ABC"
+          }
+        },
+        "regime": {
+          "pass": false,
+          "detail": "proxy regime TRANSITIONAL (trendiness 48)",
+          "tag": "TRANSITIONAL"
+        },
+        "range_quality": {
+          "pass": true,
+          "detail": "OR/ATR 0.22 (band 0.2-0.8)",
+          "value": 0.22
+        },
+        "not_extended": {
+          "pass": true,
+          "detail": "0.23xATR from open (max 2.0)"
+        }
+      },
+      "regime_at_signal": "TRANSITIONAL",
+      "daily_bias": "SHORT",
+      "entry": 3651.8,
+      "stop": 3678.82,
+      "t1": 3624.78,
+      "t2": 3597.76,
+      "R_pts": 27.02,
+      "rr_t2": 2.0,
+      "stop_basis": "atr_floor",
+      "size_band": "1\u20132% risk per R on the micro (sim)",
+      "size_band_detail": {
+        "conservative": "1%/R",
+        "standard": "2%/R",
+        "R_per_point": 27.02,
+        "basis": "D44 advisory; micro contract; %/R only, no $/positions"
+      },
+      "delayed": "DELAYED ~10-15min \u2014 context, confirm the break on your live ToS feed.",
+      "session_date": "2026-12-18"
     }
   ],
   "gauntlet": {
