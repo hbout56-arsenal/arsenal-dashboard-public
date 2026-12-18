@@ -1,28 +1,28 @@
 {
-  "timestamp": "2026-12-07T09:04:41",
+  "timestamp": "2026-12-18T08:21:54",
   "symbol": "GC",
   "display_name": "Gold (GC)",
   "internals_applicable": false,
-  "es_price": 3782.7,
-  "es_change": null,
-  "price": 3782.7,
-  "change": null,
+  "es_price": 3672.4,
+  "es_change": -51.9,
+  "price": 3672.4,
+  "change": -51.9,
   "price_source": "IQFeed HIX @GC# 5m (in-guest)",
   "price_age_s": null,
   "internals_fresh": null,
   "internals_age_s": null,
   "structure_fresh": true,
   "structure_source": "IQFeed HIX @GC# 5m (in-guest)",
-  "long_pct": 100.0,
+  "long_pct": 0.0,
   "hold_pct": 0.0,
-  "short_pct": 0.0,
+  "short_pct": 100.0,
   "signals": [
     {
       "name": "Confluence",
       "pillar": "Confluence",
-      "verdict": "LONG",
+      "verdict": "SHORT",
       "confidence": 30.0,
-      "reason": "price 3782.70 at 1-method confluence (VP) near 3782.68 (support)"
+      "reason": "price 3672.40 at 1-method confluence (VP) near 3672.42 (resistance)"
     },
     {
       "name": "Breadth",
@@ -41,9 +41,9 @@
     {
       "name": "Structure",
       "pillar": "Structure",
-      "verdict": "HOLD",
-      "confidence": 0.0,
-      "reason": "daily structure missing prior_close"
+      "verdict": "SHORT",
+      "confidence": 45.0,
+      "reason": "price 3672.40 < prior_close 3724.30 (daily fallback)"
     },
     {
       "name": "SectorDivergence",
@@ -70,9 +70,16 @@
   "confluence_zones": [
     {
       "method": "VP",
+      "label": "POC",
+      "price": 3672.42,
+      "dist": 0.02,
+      "vp_timeframe": "daily_swing"
+    },
+    {
+      "method": "VP",
       "label": "HVN",
-      "price": 3782.68,
-      "dist": -0.02,
+      "price": 3672.42,
+      "dist": 0.02,
       "vp_timeframe": "daily_swing"
     }
   ],
@@ -85,22 +92,22 @@
   "disclaimer": "Context meter, not a trade trigger. Price breaking structure is the trigger. Confluence/internals inform; they don't fill orders.",
   "guidance": {
     "active": true,
-    "direction": "LONG",
+    "direction": "SHORT",
     "threshold": 100,
     "engine": "confluence",
-    "entry": 3782.7,
-    "stop": 3725.79,
-    "t1": 3870.23,
-    "t2": 3991.37,
-    "R": 56.91,
-    "rr": 1.54,
+    "entry": 3672.4,
+    "stop": 3746.67,
+    "t1": 3539.47,
+    "t2": null,
+    "R": 74.27,
+    "rr": 1.79,
     "stop_basis": "confluence",
     "target_basis": "confluence",
     "levels_source": "confluence engine",
     "coarse": false,
     "grade": "A",
-    "stop_trace": "confluence x2: vp 3731.61, fib-cluster 3745.93",
-    "t1_trace": "confluence x3: swing-pivot 3847.8, fib-cluster 3878.06, vp 3884.82",
-    "t2_trace": "single-source: fib-cluster 3991.37 only"
+    "stop_trace": "confluence x2: session-level 3734.6, fib-cluster 3737.46",
+    "t1_trace": "confluence x2: fib-cluster 3525.56, vp 3553.39",
+    "t2_trace": null
   }
 }
