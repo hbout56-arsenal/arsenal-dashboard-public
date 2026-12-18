@@ -1,41 +1,41 @@
 {
-  "generated_at": "2026-12-18T11:39:46",
+  "generated_at": "2026-12-18T11:44:54",
   "feed_status": "LIVE",
   "standing_down": true,
   "standing_down_note": "outside killzone \u2014 standing down (feed is LIVE, just no ICT window)",
-  "last_bar_ts": "2026-12-18T11:30:00 ET",
-  "price": 7360.0,
+  "last_bar_ts": "2026-12-18T11:35:00 ET",
+  "price": 7365.5,
   "bias": "LONG",
   "untapped_pools_near": [
     {
       "kind": "sell-side",
+      "price": 7346.75,
+      "dist_pts": 18.75
+    },
+    {
+      "kind": "sell-side",
       "price": 7268.0,
-      "dist_pts": 92.0
+      "dist_pts": 97.5
     },
     {
       "kind": "sell-side",
       "price": 7242.25,
-      "dist_pts": 117.75
+      "dist_pts": 123.25
     },
     {
       "kind": "sell-side",
       "price": 7236.0,
-      "dist_pts": 124.0
+      "dist_pts": 129.5
     },
     {
       "kind": "sell-side",
       "price": 7228.25,
-      "dist_pts": 131.75
+      "dist_pts": 137.25
     },
     {
       "kind": "sell-side",
       "price": 7226.25,
-      "dist_pts": 133.75
-    },
-    {
-      "kind": "sell-side",
-      "price": 7223.5,
-      "dist_pts": 136.5
+      "dist_pts": 139.25
     }
   ],
   "swept_recent": [
@@ -59,6 +59,13 @@
       "ts": "2026-12-15T22:40:00",
       "dir": "bull",
       "mss": 6985.5
+    },
+    {
+      "kind": "buy-side",
+      "price": 6968.5,
+      "ts": "2026-12-15T18:15:00",
+      "dir": "bear",
+      "mss": 6980.75
     },
     {
       "kind": "sell-side",
@@ -127,18 +134,28 @@
   "off_killzone_note": "If FILTERED > OFF_KILLZONE past n>=30, killzone timing adds edge; if equal, it doesn't. Descriptive until then.",
   "tracks_summary": {
     "RAW": {
-      "n_trades": 1293,
+      "n_trades": 1294,
       "n_matured": 721,
-      "n_matured_all": 1205,
-      "dedup": "INDEPENDENT setups only: 721 of 1205 matured (227 duplicate, 257 correlated removed)",
+      "n_matured_all": 1206,
+      "dedup": "INDEPENDENT setups only: 721 of 1206 matured (227 duplicate, 258 correlated removed)",
       "win_rate": 42.9,
-      "net_points_total": 653.89,
-      "net_points_expectancy": 0.91,
+      "net_points_total": 647.36,
+      "net_points_expectancy": 0.9,
       "t1_hit_rate": 45.1,
       "stopout_rate": 54.9,
       "profit_factor": 1.28,
-      "avg_R": 6.78,
-      "status": "n>=30, edge unconfirmed"
+      "avg_R": 6.79,
+      "status": "VALIDATED (n>=30, CI>0)",
+      "exp_ci": [
+        0.12,
+        1.68
+      ],
+      "status_class": "proven",
+      "n_raw_rows": 1294,
+      "n_matured_old": 1206,
+      "n_duplicate": 227,
+      "n_correlated": 258,
+      "n_independent": 721
     },
     "FILTERED": {
       "n_trades": 5,
@@ -152,7 +169,17 @@
       "stopout_rate": 50.0,
       "profit_factor": 5.9,
       "avg_R": 8.68,
-      "status": "DESCRIPTIVE \u2014 n<30, not validated"
+      "status": "DESCRIPTIVE \u2014 n<30, not validated",
+      "exp_ci": [
+        -2.48,
+        16.9
+      ],
+      "status_class": "descriptive",
+      "n_raw_rows": 5,
+      "n_matured_old": 4,
+      "n_duplicate": 0,
+      "n_correlated": 0,
+      "n_independent": 4
     },
     "OFF_KILLZONE": {
       "n_trades": 2,
@@ -171,5 +198,12 @@
   },
   "metric": "net_points",
   "note": "3 pre-registered tracks (RAW control vs FILTERED full-ICT INSIDE killzone vs OFF_KILLZONE full-ICT OUTSIDE killzone) \u2014 anti multiple-comparison across 3. ICT validation is usually screenshot-based + discretionary hindsight; this measures it properly on net points. FILTERED must beat RAW past n>=30 before any vote; OFF_KILLZONE is the control on the killzone time-filter.",
-  "disclaimer": "SIMULATED ICT sequenced-chain \u2014 descriptive, NOT a signal. A step out of order = no setup. Trigger is PRICE breaking the swept wick (invalidation) / the MSS close / the FVG entry \u2014 NOT the pattern's existence. NET POINTS; DESCRIPTIVE until n>=30 per mode. RAW=control, FILTERED=full-ICT tested-for-edge. Separate from my_trades_inbox.txt."
+  "disclaimer": "SIMULATED ICT sequenced-chain \u2014 descriptive, NOT a signal. A step out of order = no setup. Trigger is PRICE breaking the swept wick (invalidation) / the MSS close / the FVG entry \u2014 NOT the pattern's existence. NET POINTS; DESCRIPTIVE until n>=30 per mode. RAW=control, FILTERED=full-ICT tested-for-edge. Separate from my_trades_inbox.txt.",
+  "rescored_at": "2026-12-18T11:48:56",
+  "rescored_in_place": true,
+  "rescore_note": "stats computed on INDEPENDENT setups only; correlated/duplicate entries excluded (Dispatch 21 scoring-integrity fix). n_raw_rows vs n_independent shows the prior inflation.",
+  "dedup": {
+    "entry_tol_pts": 0.25,
+    "window_bars": 2
+  }
 }
