@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-22T21:14:25",
+  "timestamp": "2026-12-23T01:18:31",
   "symbol": "CL",
   "display_name": "Crude Oil (CL)",
   "internals_applicable": false,
-  "es_price": 84.14,
-  "es_change": 2.42,
-  "price": 84.14,
-  "change": 2.42,
+  "es_price": 83.78,
+  "es_change": -0.69,
+  "price": 83.78,
+  "change": -0.69,
   "price_source": "IQFeed HIX @CL# 5m (in-guest)",
   "price_age_s": null,
   "internals_fresh": null,
@@ -14,15 +14,15 @@
   "structure_fresh": true,
   "structure_source": "IQFeed HIX @CL# 5m (in-guest)",
   "long_pct": 0.0,
-  "hold_pct": 100.0,
-  "short_pct": 0.0,
+  "hold_pct": 0.0,
+  "short_pct": 100.0,
   "signals": [
     {
       "name": "Confluence",
       "pillar": "Confluence",
       "verdict": "HOLD",
       "confidence": 0.0,
-      "reason": "price 84.14 not at any VP/fib level (\u00b10.1%)"
+      "reason": "price 83.78 not at any VP/fib level (\u00b10.1%)"
     },
     {
       "name": "Breadth",
@@ -41,9 +41,9 @@
     {
       "name": "Structure",
       "pillar": "Structure",
-      "verdict": "HOLD",
-      "confidence": 35.0,
-      "reason": "price 84.14 ~ VWAP 84.26 \u2014 mixed (intraday)"
+      "verdict": "SHORT",
+      "confidence": 45.0,
+      "reason": "price 83.78 < prior_close 84.47 (daily fallback)"
     },
     {
       "name": "SectorDivergence",
@@ -76,6 +76,23 @@
   "newsletter_context": "Ter Schure BRENT/WTIC NEUTRAL: W-5/c reached 74-76/68-75 target, no reversal signal yet; downside risk limited, favors eventual upside. Watch washout+reversal.",
   "disclaimer": "Context meter, not a trade trigger. Price breaking structure is the trigger. Confluence/internals inform; they don't fill orders.",
   "guidance": {
-    "active": false
+    "active": true,
+    "direction": "SHORT",
+    "threshold": 100,
+    "engine": "confluence",
+    "entry": 83.78,
+    "stop": 84.89,
+    "t1": 81.67,
+    "t2": 80.45,
+    "R": 1.11,
+    "rr": 1.9,
+    "stop_basis": "confluence",
+    "target_basis": "single-source",
+    "levels_source": "confluence engine",
+    "coarse": false,
+    "grade": "A",
+    "stop_trace": "confluence x3: session-level 84.34, fib-cluster 84.43, swing-pivot 85.08",
+    "t1_trace": "single-source: fib-cluster 81.67 only",
+    "t2_trace": "single-source: fib-cluster 80.45 only"
   }
 }
