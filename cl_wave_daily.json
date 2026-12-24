@@ -1,20 +1,14 @@
 {
- "generated_at": "2026-12-22T17:49:31.604615+00:00",
+ "generated_at": "2026-12-24T14:18:53.250026+00:00",
  "symbol": "CL",
  "timeframe": "daily",
  "status": "ok",
- "verdict": "LEADING_DIAGONAL",
+ "verdict": "CORRECTIVE_ABC",
  "conviction": "LOW",
- "as_of": "2026-12-22",
- "last_price": 84.38999938964844,
- "n_pivots": 128,
+ "as_of": "2026-12-24",
+ "last_price": 80.36000061035156,
+ "n_pivots": 129,
  "pivots": [
-  {
-   "t": 1790740800000,
-   "price": 88.58,
-   "type": "L",
-   "date": "2026-09-30"
-  },
   {
    "t": 1790827200000,
    "price": 93.68,
@@ -188,64 +182,56 @@
    "price": 85.08,
    "type": "H",
    "date": "2026-12-22"
+  },
+  {
+   "t": 1798121340000,
+   "price": 80.32,
+   "type": "L",
+   "date": "2026-12-24"
   }
  ],
  "primary": {
-  "name": "LEADING_DIAGONAL",
-  "narrative": "Leading diagonal up (overlapping 5) \u2014 often wave 1 of a new advance. Bullish: expect a pullback then continuation higher.",
-  "type": "diagonal",
-  "direction": "up",
+  "name": "CORRECTIVE_ABC",
+  "narrative": "Recent structure fits an expanded_flat ABC correction; the rally from A is a B-wave, with C to follow down.",
+  "type": "correction",
+  "direction": "down",
   "points": [
    {
     "label": "0",
-    "price": 80.8,
-    "t": 1796706000000,
-    "date": "2026-12-08",
-    "type": "L"
-   },
-   {
-    "label": "1",
-    "price": 83.34,
-    "t": 1796792400000,
-    "date": "2026-12-09",
-    "type": "H"
-   },
-   {
-    "label": "2",
-    "price": 75.68,
-    "t": 1796965200000,
-    "date": "2026-12-11",
-    "type": "L"
-   },
-   {
-    "label": "3",
     "price": 78.47,
     "t": 1797224400000,
     "date": "2026-12-14",
     "type": "H"
    },
    {
-    "label": "4",
+    "label": "A",
     "price": 75.57,
     "t": 1797310800000,
     "date": "2026-12-15",
     "type": "L"
    },
    {
-    "label": "5",
+    "label": "B",
     "price": 85.08,
     "t": 1797915600000,
     "date": "2026-12-22",
     "type": "H"
+   },
+   {
+    "label": "C",
+    "price": 80.32,
+    "t": 1798121340000,
+    "date": "2026-12-24",
+    "type": "L"
    }
   ],
   "invalidation": {
-   "level": 80.4,
-   "rule": "Break below the diagonal origin invalidates this count"
+   "level": 78.47,
+   "rule": "Break beyond wave 0 (78.47) invalidates ABC correction"
   },
   "targets": {
-   "diag_high_retest": 85.08,
-   "1.272_extension": 86.24
+   "c_equals_a": 87.98,
+   "c_1.618_a": 89.77
   },
   "confluence": {
    "count": 1,
@@ -253,8 +239,8 @@
     {
      "pillar": "invalidation",
      "fired": true,
-     "level": 80.4,
-     "reason": "invalidation 80.4 = prior swing L 80.56 + prior swing L 80.09"
+     "level": 78.47,
+     "reason": "invalidation 78.47 = prior swing L 78.19 + prior swing H 78.47"
     },
     {
      "pillar": "direction",
@@ -273,31 +259,31 @@
     "fib clusters \u2014 no published cluster feed"
    ],
    "internals_bias": "unavailable",
-   "scenario_direction": "up",
+   "scenario_direction": "down",
    "note": "CONFLUENCE COUNT = integer count of independent pillars that fire, NOT a probability (analyzer refuses a single confidence number). A liquidity-pool confluence is CONTEXT \u2014 ICT RAW is net-negative, not a validated edge. More confluence != certainty; both scenarios stay valid only while invalidation holds."
   },
   "projection": {
    "status": "ok",
    "zone": [
-    85.08,
-    86.24
+    87.98,
+    89.77
    ],
    "targets_named": {
-    "diag_high_retest": 85.08,
-    "1.272_extension": 86.24
+    "c_equals_a": 87.98,
+    "c_1.618_a": 89.77
    },
    "direction": "up",
    "origin": {
-    "price": 85.08,
-    "t": 1797915600000,
-    "label": "5"
+    "price": 80.32,
+    "t": 1798121340000,
+    "label": "C"
    },
-   "from_price": 85.08,
+   "from_price": 80.32,
    "invalidation": {
-    "level": 80.4,
-    "rule": "Break below the diagonal origin invalidates this count"
+    "level": 78.47,
+    "rule": "Break beyond wave 0 (78.47) invalidates ABC correction"
    },
-   "basis": "fib targets the analyzer already computes (diag_high_retest, 1.272_extension)",
+   "basis": "fib targets the analyzer already computes (c_equals_a, c_1.618_a)",
    "zone_confluence_note": "no independent VP / liquidity / fib confluence on the zone right now (evidence feeds dark off-hours)",
    "one_wave_ahead": true,
    "note": "PROJECTED, conditional on the count \u2014 NOT a prediction. The count can re-label (esp. sub-1h). Invalidation voids it. Price breaking the level is the trigger, not this zone. A ZONE (range), never a point. SHADOW: does not vote, does not change the confirmed count. One wave ahead only."
@@ -305,27 +291,27 @@
   "subwaves": []
  },
  "alternative": {
-  "name": "BULLISH_IMPULSE_CONTINUATION",
-  "narrative": "Trend is up (higher highs and higher lows). Treating the advance as impulsive \u2014 continuation higher after shallow pullbacks favored.",
+  "name": "IRREGULAR_B_C_DOWN",
+  "narrative": "Irregular B-wave (B exceeded A) \u2014 C-wave down in progress.",
   "type": null,
-  "direction": "up",
+  "direction": null,
   "points": [],
   "invalidation": {
-   "level": 75.42,
-   "rule": "Break of last higher-low (75.57) negates continuation"
+   "level": 85.51,
+   "rule": "Break above B-wave high invalidates this count"
   },
   "targets": {
-   "1.272_ext": 87.67,
-   "1.618_ext": 90.96
+   "c_equals_a": 82.29,
+   "c_1.618_a": 80.57
   },
   "confluence": {
-   "count": 1,
+   "count": 0,
    "trace": [
     {
      "pillar": "invalidation",
-     "fired": true,
-     "level": 75.42,
-     "reason": "invalidation 75.42 = prior swing L 75.68 + prior swing L 75.57"
+     "fired": false,
+     "level": 85.51,
+     "reason": "invalidation 85.51 not at a published structural level"
     },
     {
      "pillar": "direction",
@@ -339,30 +325,12 @@
     "fib clusters \u2014 no published cluster feed"
    ],
    "internals_bias": "unavailable",
-   "scenario_direction": "up",
+   "scenario_direction": null,
    "note": "CONFLUENCE COUNT = integer count of independent pillars that fire, NOT a probability (analyzer refuses a single confidence number). A liquidity-pool confluence is CONTEXT \u2014 ICT RAW is net-negative, not a validated edge. More confluence != certainty; both scenarios stay valid only while invalidation holds."
   },
   "projection": {
-   "status": "ok",
-   "zone": [
-    87.67,
-    90.96
-   ],
-   "targets_named": {
-    "1.272_ext": 87.67,
-    "1.618_ext": 90.96
-   },
-   "direction": "up",
-   "origin": null,
-   "from_price": 84.38999938964844,
-   "invalidation": {
-    "level": 75.42,
-    "rule": "Break of last higher-low (75.57) negates continuation"
-   },
-   "basis": "fib targets the analyzer already computes (1.272_ext, 1.618_ext)",
-   "zone_confluence_note": "no independent VP / liquidity / fib confluence on the zone right now (evidence feeds dark off-hours)",
-   "one_wave_ahead": true,
-   "note": "PROJECTED, conditional on the count \u2014 NOT a prediction. The count can re-label (esp. sub-1h). Invalidation voids it. Price breaking the level is the trigger, not this zone. A ZONE (range), never a point. SHADOW: does not vote, does not change the confirmed count. One wave ahead only."
+   "status": "none",
+   "reason": "target is up (80.57\u201382.29) but invalidation 85.51 sits at/above current 80.36000061035156 \u2014 count likely complete/transitioning; no clean one-wave projection (not fabricated)"
   },
   "subwaves": []
  },
@@ -374,19 +342,19 @@
  "recommendation": {
   "status": "setup",
   "direction": "up",
-  "entry": 84.39,
-  "stop": 80.4,
-  "target": 85.08,
-  "rr": 0.17,
+  "entry": 80.36,
+  "stop": 78.47,
+  "target": 87.98,
+  "rr": 4.03,
   "conviction": "LOW",
   "confluence": 1,
-  "actionable": false,
-  "poor_rr": true,
+  "actionable": true,
+  "poor_rr": false,
   "far_inval": true,
-  "risk_pts": 3.99,
-  "usd_risk": 39.9,
-  "flag": "POOR R:R 0.17 \u2014 invalidation far from entry (risking 4.0 pts to make 0.7); NOT an actionable setup.",
-  "basis": "primary LEADING_DIAGONAL + projection + invalidation + 1 confluence(s)",
+  "risk_pts": 1.89,
+  "usd_risk": 18.9,
+  "flag": "Wide stop \u2014 invalidation 1.9 pts ($18.9/micro) from entry; size down.",
+  "basis": "primary CORRECTIVE_ABC + projection + invalidation + 1 confluence(s)",
   "note": "SHADOW / informational synthesis of the whole chart \u2014 NOT a validated signal, does not vote. The TRIGGER is price breaking the level, not this card. Stop = the count's invalidation; target = the projected zone edge; conviction factors R:R; R:R<1 is not actionable. Counts re-label (esp. sub-1h)."
  },
  "trendlines": {
@@ -395,28 +363,28 @@
    {
     "kind": "support",
     "p1": {
-     "idx": 167,
+     "idx": 165,
      "price": 86.65,
      "t": 1793854800000
     },
     "p2": {
-     "idx": 192,
+     "idx": 190,
      "price": 75.68,
      "t": 1796965200000
     },
     "slope": -0.4388,
-    "at_last": 72.61,
+    "at_last": 71.73,
     "touches": 7,
     "validated": true,
-    "angle_atr": 0.153,
+    "angle_atr": 0.158,
     "violations": 1,
-    "span": 32,
-    "score": 72.28,
+    "span": 34,
+    "score": 67.36,
     "with_filter": true,
     "channel": {
-     "opp_at_last": 78.93,
+     "opp_at_last": 78.05,
      "opp_touches": 4,
-     "implied_target": 78.93
+     "implied_target": 78.05
     },
     "break": null,
     "last_touch": false
@@ -424,28 +392,28 @@
    {
     "kind": "support",
     "p1": {
-     "idx": 170,
-     "price": 83.88,
-     "t": 1794286800000
+     "idx": 165,
+     "price": 86.65,
+     "t": 1793854800000
     },
     "p2": {
-     "idx": 189,
-     "price": 80.8,
-     "t": 1796706000000
+     "idx": 192,
+     "price": 75.57,
+     "t": 1797310800000
     },
-    "slope": -0.1621,
-    "at_last": 79.18,
+    "slope": -0.4104,
+    "at_last": 72.7,
     "touches": 6,
     "validated": true,
-    "angle_atr": 0.056,
-    "violations": 2,
-    "span": 29,
-    "score": 58.16,
+    "angle_atr": 0.148,
+    "violations": 1,
+    "span": 34,
+    "score": 57.36,
     "with_filter": true,
     "channel": {
-     "opp_at_last": 85.43,
-     "opp_touches": 3,
-     "implied_target": 85.43
+     "opp_at_last": 78.8,
+     "opp_touches": 4,
+     "implied_target": 78.8
     },
     "break": null,
     "last_touch": false
@@ -453,34 +421,34 @@
    {
     "kind": "resistance",
     "p1": {
-     "idx": 163,
+     "idx": 161,
      "price": 104.99,
      "t": 1793332800000
     },
     "p2": {
-     "idx": 190,
+     "idx": 188,
      "price": 83.34,
      "t": 1796792400000
     },
     "slope": -0.8019,
-    "at_last": 76.12,
+    "at_last": 74.52,
     "touches": 5,
     "validated": true,
-    "angle_atr": 0.279,
+    "angle_atr": 0.289,
     "violations": 1,
-    "span": 36,
-    "score": 52.44,
+    "span": 38,
+    "score": 52.52,
     "with_filter": false,
     "channel": {
-     "opp_at_last": 70.12,
-     "opp_touches": 3,
-     "implied_target": 70.12
+     "opp_at_last": 59.39,
+     "opp_touches": 2,
+     "implied_target": 59.39
     },
     "break": {
      "direction": "up",
-     "bar_t": 1797915600000,
-     "close": 84.38999938964844,
-     "line_at": 76.12,
+     "bar_t": 1798121340000,
+     "close": 80.36000061035156,
+     "line_at": 74.52,
      "confirmed": "close-confirmed"
     },
     "last_touch": false
@@ -488,51 +456,51 @@
    {
     "kind": "resistance",
     "p1": {
-     "idx": 173,
-     "price": 89.64,
-     "t": 1794546000000
+     "idx": 166,
+     "price": 92.53,
+     "t": 1793941200000
     },
     "p2": {
-     "idx": 182,
+     "idx": 180,
      "price": 86.6,
      "t": 1795789800000
     },
-    "slope": -0.3378,
-    "at_last": 80.86,
+    "slope": -0.4236,
+    "at_last": 78.55,
     "touches": 5,
     "validated": true,
-    "angle_atr": 0.118,
+    "angle_atr": 0.153,
     "violations": 2,
-    "span": 26,
-    "score": 48.04,
+    "span": 33,
+    "score": 43.32,
     "with_filter": false,
     "channel": {
-     "opp_at_last": 74.08,
+     "opp_at_last": 71.87,
      "opp_touches": 4,
-     "implied_target": 74.08
+     "implied_target": 71.87
     },
     "break": {
      "direction": "up",
-     "bar_t": 1797915600000,
-     "close": 84.38999938964844,
-     "line_at": 80.86,
+     "bar_t": 1798121340000,
+     "close": 80.36000061035156,
+     "line_at": 78.55,
      "confirmed": "close-confirmed"
     },
     "last_touch": false
    }
   ],
   "regression": {
-   "slope": 0.04918164554524153,
-   "at_first": 84.73,
-   "at_last": 90.58,
-   "sigma": 8.06,
+   "slope": 0.028169875082369258,
+   "at_first": 86.17,
+   "at_last": 89.52,
+   "sigma": 7.88,
    "n_first": 80,
    "lookback": 120,
-   "dev_sigma": -0.77,
-   "extended": null
+   "dev_sigma": -1.16,
+   "extended": "below1\u03c3"
   },
   "filter_trend_up": false,
-  "atr": 2.869,
+  "atr": 2.772,
   "params": {
    "TOUCH_ATR": 0.3,
    "MIN_VALID": 3,
@@ -549,7 +517,7 @@
    "type": "doji",
    "tier": 2,
    "direction": "neutral",
-   "idx": 145,
+   "idx": 143,
    "t": 1791259200000,
    "at_level": true,
    "location": "HVN 88.65",
@@ -569,7 +537,7 @@
    "raw_rr": null,
    "rr_rank": null,
    "atr_floored": false,
-   "atr_floor_pts": 4.3,
+   "atr_floor_pts": 4.16,
    "rr_reject": false,
    "rr_suspect": false,
    "trace": [
@@ -587,7 +555,7 @@
    "type": "bear_engulfing",
    "tier": 1,
    "direction": "down",
-   "idx": 146,
+   "idx": 144,
    "t": 1791345600000,
    "at_level": true,
    "location": "HVN 88.65",
@@ -600,14 +568,14 @@
    "filtered": false,
    "forming": false,
    "entry": 87.96,
-   "stop": 92.26,
+   "stop": 92.12,
    "target": 82.32,
-   "risk_pts": 4.3,
-   "rr": 1.31,
+   "risk_pts": 4.16,
+   "rr": 1.36,
    "raw_rr": 1.87,
-   "rr_rank": 1.31,
+   "rr_rank": 1.36,
    "atr_floored": true,
-   "atr_floor_pts": 4.3,
+   "atr_floor_pts": 4.16,
    "rr_reject": true,
    "rr_suspect": false,
    "trace": [
@@ -615,8 +583,8 @@
     "\u2461 trend with-trend",
     "\u2462 quality \u2713 strong",
     "\u2463 confluence NA \u2014 internals N/A",
-    "\u2464 stop ATR-FLOORED to 4.3pt (structure 3.02pt < floor) \u00b7 raw R:R 1.87 \u2192 floored 1.31",
-    "\u2465 R:R 1.31 (rank 1.31) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
+    "\u2464 stop ATR-FLOORED to 4.16pt (structure 3.02pt < floor) \u00b7 raw R:R 1.87 \u2192 floored 1.36",
+    "\u2465 R:R 1.36 (rank 1.36) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
     "tier 1 (alert-eligible)"
    ],
    "note": "SHADOW / informational. The TRIGGER is price breaking the bar, not the pattern. RAW candle patterns are ~null (coinflip) \u2014 only the A+ context-gated FILTERED instance is tested for edge. Tier-2 is scored to EXPOSE it, not trusted. Counts re-label; size 1\u20132%/R."
@@ -625,10 +593,10 @@
    "type": "hammer",
    "tier": 1,
    "direction": "up",
-   "idx": 148,
+   "idx": 146,
    "t": 1791518400000,
    "at_level": true,
-   "location": "POC 90.75",
+   "location": "POC 91.81",
    "quality": false,
    "in_trend": false,
    "trend_tag": "reversal-at-level",
@@ -638,23 +606,23 @@
    "filtered": false,
    "forming": false,
    "entry": 92.17,
-   "stop": 87.87,
+   "stop": 88.01,
    "target": 92.86,
-   "risk_pts": 4.3,
-   "rr": 0.16,
+   "risk_pts": 4.16,
+   "rr": 0.17,
    "raw_rr": 0.32,
-   "rr_rank": 0.16,
+   "rr_rank": 0.17,
    "atr_floored": true,
-   "atr_floor_pts": 4.3,
+   "atr_floor_pts": 4.16,
    "rr_reject": true,
    "rr_suspect": false,
    "trace": [
-    "\u2460 location POC 90.75",
+    "\u2460 location POC 91.81",
     "\u2461 trend reversal-at-level",
     "\u2462 quality \u2717 weak",
     "\u2463 confluence NA \u2014 internals N/A",
-    "\u2464 stop ATR-FLOORED to 4.3pt (structure 2.16pt < floor) \u00b7 raw R:R 0.32 \u2192 floored 0.16",
-    "\u2465 R:R 0.16 (rank 0.16) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
+    "\u2464 stop ATR-FLOORED to 4.16pt (structure 2.16pt < floor) \u00b7 raw R:R 0.32 \u2192 floored 0.17",
+    "\u2465 R:R 0.17 (rank 0.17) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
     "tier 1 (alert-eligible)"
    ],
    "note": "SHADOW / informational. The TRIGGER is price breaking the bar, not the pattern. RAW candle patterns are ~null (coinflip) \u2014 only the A+ context-gated FILTERED instance is tested for edge. Tier-2 is scored to EXPOSE it, not trusted. Counts re-label; size 1\u20132%/R."
@@ -663,10 +631,10 @@
    "type": "bull_outside",
    "tier": 1,
    "direction": "up",
-   "idx": 149,
+   "idx": 147,
    "t": 1791777600000,
    "at_level": true,
-   "location": "HVN 91.81",
+   "location": "POC 91.81",
    "quality": true,
    "in_trend": false,
    "trend_tag": "counter-trend",
@@ -677,22 +645,22 @@
    "forming": false,
    "entry": 94.36,
    "stop": 89.61,
-   "target": 100.77,
+   "target": 102.87,
    "risk_pts": 4.75,
-   "rr": 1.35,
-   "raw_rr": 1.35,
-   "rr_rank": 1.35,
+   "rr": 1.79,
+   "raw_rr": 1.79,
+   "rr_rank": 1.79,
    "atr_floored": false,
-   "atr_floor_pts": 4.3,
-   "rr_reject": true,
+   "atr_floor_pts": 4.16,
+   "rr_reject": false,
    "rr_suspect": false,
    "trace": [
-    "\u2460 location HVN 91.81",
+    "\u2460 location POC 91.81",
     "\u2461 trend counter-trend",
     "\u2462 quality \u2713 strong",
     "\u2463 confluence NA \u2014 internals N/A",
-    "\u2464 stop structure 4.75pt \u00b7 raw R:R 1.35 \u2192 floored 1.35",
-    "\u2465 R:R 1.35 (rank 1.35) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
+    "\u2464 stop structure 4.75pt \u00b7 raw R:R 1.79 \u2192 floored 1.79",
+    "\u2465 R:R 1.79 (rank 1.79) \u2713",
     "tier 1 (alert-eligible)"
    ],
    "note": "SHADOW / informational. The TRIGGER is price breaking the bar, not the pattern. RAW candle patterns are ~null (coinflip) \u2014 only the A+ context-gated FILTERED instance is tested for edge. Tier-2 is scored to EXPOSE it, not trusted. Counts re-label; size 1\u20132%/R."
@@ -701,7 +669,7 @@
    "type": "bull_outside",
    "tier": 1,
    "direction": "up",
-   "idx": 152,
+   "idx": 150,
    "t": 1792036800000,
    "at_level": true,
    "location": "round 96",
@@ -715,13 +683,13 @@
    "forming": false,
    "entry": 98.32,
    "stop": 93.58,
-   "target": 100.77,
+   "target": 102.87,
    "risk_pts": 4.74,
-   "rr": 0.52,
-   "raw_rr": 0.52,
-   "rr_rank": 0.52,
+   "rr": 0.96,
+   "raw_rr": 0.96,
+   "rr_rank": 0.96,
    "atr_floored": false,
-   "atr_floor_pts": 4.3,
+   "atr_floor_pts": 4.16,
    "rr_reject": true,
    "rr_suspect": false,
    "trace": [
@@ -729,8 +697,8 @@
     "\u2461 trend counter-trend",
     "\u2462 quality \u2713 strong",
     "\u2463 confluence NA \u2014 internals N/A",
-    "\u2464 stop structure 4.74pt \u00b7 raw R:R 0.52 \u2192 floored 0.52",
-    "\u2465 R:R 0.52 (rank 0.52) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
+    "\u2464 stop structure 4.74pt \u00b7 raw R:R 0.96 \u2192 floored 0.96",
+    "\u2465 R:R 0.96 (rank 0.96) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
     "tier 1 (alert-eligible)"
    ],
    "note": "SHADOW / informational. The TRIGGER is price breaking the bar, not the pattern. RAW candle patterns are ~null (coinflip) \u2014 only the A+ context-gated FILTERED instance is tested for edge. Tier-2 is scored to EXPOSE it, not trusted. Counts re-label; size 1\u20132%/R."
@@ -739,7 +707,7 @@
    "type": "shooting_star",
    "tier": 1,
    "direction": "down",
-   "idx": 155,
+   "idx": 153,
    "t": 1792468800000,
    "at_level": true,
    "location": "round 106",
@@ -753,13 +721,13 @@
    "forming": false,
    "entry": 101.04,
    "stop": 110.48,
-   "target": 100.77,
+   "target": 92.86,
    "risk_pts": 9.44,
-   "rr": 0.03,
-   "raw_rr": 0.03,
-   "rr_rank": 0.03,
+   "rr": 0.87,
+   "raw_rr": 0.87,
+   "rr_rank": 0.87,
    "atr_floored": false,
-   "atr_floor_pts": 4.3,
+   "atr_floor_pts": 4.16,
    "rr_reject": true,
    "rr_suspect": false,
    "trace": [
@@ -767,8 +735,8 @@
     "\u2461 trend with-trend",
     "\u2462 quality \u2713 strong",
     "\u2463 confluence NA \u2014 internals N/A",
-    "\u2464 stop structure 9.44pt \u00b7 raw R:R 0.03 \u2192 floored 0.03",
-    "\u2465 R:R 0.03 (rank 0.03) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
+    "\u2464 stop structure 9.44pt \u00b7 raw R:R 0.87 \u2192 floored 0.87",
+    "\u2465 R:R 0.87 (rank 0.87) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
     "tier 1 (alert-eligible)"
    ],
    "note": "SHADOW / informational. The TRIGGER is price breaking the bar, not the pattern. RAW candle patterns are ~null (coinflip) \u2014 only the A+ context-gated FILTERED instance is tested for edge. Tier-2 is scored to EXPOSE it, not trusted. Counts re-label; size 1\u20132%/R."
@@ -777,7 +745,7 @@
    "type": "shooting_star",
    "tier": 1,
    "direction": "down",
-   "idx": 156,
+   "idx": 154,
    "t": 1792555200000,
    "at_level": true,
    "location": "round 98",
@@ -790,14 +758,14 @@
    "filtered": false,
    "forming": false,
    "entry": 96.26,
-   "stop": 100.56,
+   "stop": 100.42,
    "target": 92.86,
-   "risk_pts": 4.3,
-   "rr": 0.79,
+   "risk_pts": 4.16,
+   "rr": 0.82,
    "raw_rr": 0.82,
-   "rr_rank": 0.79,
+   "rr_rank": 0.82,
    "atr_floored": true,
-   "atr_floor_pts": 4.3,
+   "atr_floor_pts": 4.16,
    "rr_reject": true,
    "rr_suspect": false,
    "trace": [
@@ -805,8 +773,8 @@
     "\u2461 trend with-trend",
     "\u2462 quality \u2717 weak",
     "\u2463 confluence NA \u2014 internals N/A",
-    "\u2464 stop ATR-FLOORED to 4.3pt (structure 4.14pt < floor) \u00b7 raw R:R 0.82 \u2192 floored 0.79",
-    "\u2465 R:R 0.79 (rank 0.79) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
+    "\u2464 stop ATR-FLOORED to 4.16pt (structure 4.14pt < floor) \u00b7 raw R:R 0.82 \u2192 floored 0.82",
+    "\u2465 R:R 0.82 (rank 0.82) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
     "tier 1 (alert-eligible)"
    ],
    "note": "SHADOW / informational. The TRIGGER is price breaking the bar, not the pattern. RAW candle patterns are ~null (coinflip) \u2014 only the A+ context-gated FILTERED instance is tested for edge. Tier-2 is scored to EXPOSE it, not trusted. Counts re-label; size 1\u20132%/R."
@@ -815,7 +783,7 @@
    "type": "bear_harami",
    "tier": 2,
    "direction": "down",
-   "idx": 159,
+   "idx": 157,
    "t": 1792987200000,
    "at_level": true,
    "location": "round 102",
@@ -828,14 +796,14 @@
    "filtered": false,
    "forming": false,
    "entry": 100.33,
-   "stop": 104.63,
+   "stop": 104.49,
    "target": 92.86,
-   "risk_pts": 4.3,
-   "rr": 1.74,
+   "risk_pts": 4.16,
+   "rr": 1.8,
    "raw_rr": 2.67,
-   "rr_rank": 1.74,
+   "rr_rank": 1.8,
    "atr_floored": true,
-   "atr_floor_pts": 4.3,
+   "atr_floor_pts": 4.16,
    "rr_reject": false,
    "rr_suspect": false,
    "trace": [
@@ -843,8 +811,8 @@
     "\u2461 trend with-trend",
     "\u2462 quality \u2717 weak",
     "\u2463 confluence NA \u2014 internals N/A",
-    "\u2464 stop ATR-FLOORED to 4.3pt (structure 2.8pt < floor) \u00b7 raw R:R 2.67 \u2192 floored 1.74",
-    "\u2465 R:R 1.74 (rank 1.74) \u2713",
+    "\u2464 stop ATR-FLOORED to 4.16pt (structure 2.8pt < floor) \u00b7 raw R:R 2.67 \u2192 floored 1.8",
+    "\u2465 R:R 1.8 (rank 1.8) \u2713",
     "tier 2 \u2014 folklore, scored not trusted, no alert"
    ],
    "note": "SHADOW / informational. The TRIGGER is price breaking the bar, not the pattern. RAW candle patterns are ~null (coinflip) \u2014 only the A+ context-gated FILTERED instance is tested for edge. Tier-2 is scored to EXPOSE it, not trusted. Counts re-label; size 1\u20132%/R."
@@ -853,10 +821,10 @@
    "type": "doji",
    "tier": 2,
    "direction": "neutral",
-   "idx": 162,
+   "idx": 160,
    "t": 1793246400000,
    "at_level": true,
-   "location": "VAH 100.77",
+   "location": "round 101",
    "quality": false,
    "in_trend": true,
    "trend_tag": "with-trend",
@@ -873,11 +841,11 @@
    "raw_rr": null,
    "rr_rank": null,
    "atr_floored": false,
-   "atr_floor_pts": 4.3,
+   "atr_floor_pts": 4.16,
    "rr_reject": false,
    "rr_suspect": false,
    "trace": [
-    "\u2460 location VAH 100.77",
+    "\u2460 location round 101",
     "\u2461 trend with-trend",
     "\u2462 quality \u2717 weak",
     "\u2463 confluence NA \u2014 internals N/A",
@@ -891,7 +859,7 @@
    "type": "doji",
    "tier": 2,
    "direction": "neutral",
-   "idx": 165,
+   "idx": 163,
    "t": 1793682000000,
    "at_level": true,
    "location": "round 96",
@@ -911,7 +879,7 @@
    "raw_rr": null,
    "rr_rank": null,
    "atr_floored": false,
-   "atr_floor_pts": 4.3,
+   "atr_floor_pts": 4.16,
    "rr_reject": false,
    "rr_suspect": false,
    "trace": [
@@ -929,7 +897,7 @@
    "type": "doji",
    "tier": 2,
    "direction": "neutral",
-   "idx": 171,
+   "idx": 169,
    "t": 1794373200000,
    "at_level": true,
    "location": "round 87",
@@ -949,7 +917,7 @@
    "raw_rr": null,
    "rr_rank": null,
    "atr_floored": false,
-   "atr_floor_pts": 4.3,
+   "atr_floor_pts": 4.16,
    "rr_reject": false,
    "rr_suspect": false,
    "trace": [
@@ -967,7 +935,7 @@
    "type": "bull_outside",
    "tier": 1,
    "direction": "up",
-   "idx": 172,
+   "idx": 170,
    "t": 1794459600000,
    "at_level": true,
    "location": "round 87",
@@ -980,14 +948,14 @@
    "filtered": false,
    "forming": false,
    "entry": 89.15,
-   "stop": 84.85,
+   "stop": 84.99,
    "target": 89.7,
-   "risk_pts": 4.3,
+   "risk_pts": 4.16,
    "rr": 0.13,
    "raw_rr": 0.14,
    "rr_rank": 0.13,
    "atr_floored": true,
-   "atr_floor_pts": 4.3,
+   "atr_floor_pts": 4.16,
    "rr_reject": true,
    "rr_suspect": false,
    "trace": [
@@ -995,7 +963,7 @@
     "\u2461 trend counter-trend",
     "\u2462 quality \u2713 strong",
     "\u2463 confluence NA \u2014 internals N/A",
-    "\u2464 stop ATR-FLOORED to 4.3pt (structure 4.02pt < floor) \u00b7 raw R:R 0.14 \u2192 floored 0.13",
+    "\u2464 stop ATR-FLOORED to 4.16pt (structure 4.02pt < floor) \u00b7 raw R:R 0.14 \u2192 floored 0.13",
     "\u2465 R:R 0.13 (rank 0.13) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
     "tier 1 (alert-eligible)"
    ],
@@ -1005,7 +973,7 @@
    "type": "shooting_star",
    "tier": 1,
    "direction": "down",
-   "idx": 177,
+   "idx": 175,
    "t": 1795064400000,
    "at_level": true,
    "location": "round 84",
@@ -1018,14 +986,14 @@
    "filtered": false,
    "forming": false,
    "entry": 82.6,
-   "stop": 86.9,
+   "stop": 86.76,
    "target": 82.32,
-   "risk_pts": 4.3,
+   "risk_pts": 4.16,
    "rr": 0.07,
    "raw_rr": 0.12,
    "rr_rank": 0.07,
    "atr_floored": true,
-   "atr_floor_pts": 4.3,
+   "atr_floor_pts": 4.16,
    "rr_reject": true,
    "rr_suspect": false,
    "trace": [
@@ -1033,7 +1001,7 @@
     "\u2461 trend with-trend",
     "\u2462 quality \u2713 strong",
     "\u2463 confluence NA \u2014 internals N/A",
-    "\u2464 stop ATR-FLOORED to 4.3pt (structure 2.28pt < floor) \u00b7 raw R:R 0.12 \u2192 floored 0.07",
+    "\u2464 stop ATR-FLOORED to 4.16pt (structure 2.28pt < floor) \u00b7 raw R:R 0.12 \u2192 floored 0.07",
     "\u2465 R:R 0.07 (rank 0.07) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
     "tier 1 (alert-eligible)"
    ],
@@ -1043,10 +1011,10 @@
    "type": "bull_harami",
    "tier": 2,
    "direction": "up",
-   "idx": 180,
+   "idx": 178,
    "t": 1795496400000,
    "at_level": true,
-   "location": "VAL 80.74",
+   "location": "round 81",
    "quality": true,
    "in_trend": false,
    "trend_tag": "reversal-at-level",
@@ -1056,23 +1024,23 @@
    "filtered": false,
    "forming": false,
    "entry": 82.13,
-   "stop": 77.83,
+   "stop": 77.97,
    "target": 82.32,
-   "risk_pts": 4.3,
-   "rr": 0.04,
+   "risk_pts": 4.16,
+   "rr": 0.05,
    "raw_rr": 0.06,
-   "rr_rank": 0.04,
+   "rr_rank": 0.05,
    "atr_floored": true,
-   "atr_floor_pts": 4.3,
+   "atr_floor_pts": 4.16,
    "rr_reject": true,
    "rr_suspect": false,
    "trace": [
-    "\u2460 location VAL 80.74",
+    "\u2460 location round 81",
     "\u2461 trend reversal-at-level",
     "\u2462 quality \u2713 strong",
     "\u2463 confluence NA \u2014 internals N/A",
-    "\u2464 stop ATR-FLOORED to 4.3pt (structure 3.06pt < floor) \u00b7 raw R:R 0.06 \u2192 floored 0.04",
-    "\u2465 R:R 0.04 (rank 0.04) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
+    "\u2464 stop ATR-FLOORED to 4.16pt (structure 3.06pt < floor) \u00b7 raw R:R 0.06 \u2192 floored 0.05",
+    "\u2465 R:R 0.05 (rank 0.05) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
     "tier 2 \u2014 folklore, scored not trusted, no alert"
    ],
    "note": "SHADOW / informational. The TRIGGER is price breaking the bar, not the pattern. RAW candle patterns are ~null (coinflip) \u2014 only the A+ context-gated FILTERED instance is tested for edge. Tier-2 is scored to EXPOSE it, not trusted. Counts re-label; size 1\u20132%/R."
@@ -1081,7 +1049,7 @@
    "type": "shooting_star",
    "tier": 1,
    "direction": "down",
-   "idx": 182,
+   "idx": 180,
    "t": 1795789800000,
    "at_level": true,
    "location": "round 85",
@@ -1094,14 +1062,14 @@
    "filtered": false,
    "forming": false,
    "entry": 82.57,
-   "stop": 86.87,
+   "stop": 86.73,
    "target": 82.32,
-   "risk_pts": 4.3,
+   "risk_pts": 4.16,
    "rr": 0.06,
    "raw_rr": 0.06,
    "rr_rank": 0.06,
    "atr_floored": true,
-   "atr_floor_pts": 4.3,
+   "atr_floor_pts": 4.16,
    "rr_reject": true,
    "rr_suspect": false,
    "trace": [
@@ -1109,7 +1077,7 @@
     "\u2461 trend with-trend",
     "\u2462 quality \u2717 weak",
     "\u2463 confluence NA \u2014 internals N/A",
-    "\u2464 stop ATR-FLOORED to 4.3pt (structure 4.03pt < floor) \u00b7 raw R:R 0.06 \u2192 floored 0.06",
+    "\u2464 stop ATR-FLOORED to 4.16pt (structure 4.03pt < floor) \u00b7 raw R:R 0.06 \u2192 floored 0.06",
     "\u2465 R:R 0.06 (rank 0.06) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
     "tier 1 (alert-eligible)"
    ],
@@ -1119,7 +1087,7 @@
    "type": "bear_engulfing",
    "tier": 1,
    "direction": "down",
-   "idx": 186,
+   "idx": 184,
    "t": 1796274000000,
    "at_level": true,
    "location": "round 86",
@@ -1132,14 +1100,14 @@
    "filtered": false,
    "forming": false,
    "entry": 84.14,
-   "stop": 88.44,
+   "stop": 88.3,
    "target": 82.32,
-   "risk_pts": 4.3,
-   "rr": 0.42,
+   "risk_pts": 4.16,
+   "rr": 0.44,
    "raw_rr": 0.54,
-   "rr_rank": 0.42,
+   "rr_rank": 0.44,
    "atr_floored": true,
-   "atr_floor_pts": 4.3,
+   "atr_floor_pts": 4.16,
    "rr_reject": true,
    "rr_suspect": false,
    "trace": [
@@ -1147,8 +1115,8 @@
     "\u2461 trend with-trend",
     "\u2462 quality \u2713 strong",
     "\u2463 confluence NA \u2014 internals N/A",
-    "\u2464 stop ATR-FLOORED to 4.3pt (structure 3.4pt < floor) \u00b7 raw R:R 0.54 \u2192 floored 0.42",
-    "\u2465 R:R 0.42 (rank 0.42) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
+    "\u2464 stop ATR-FLOORED to 4.16pt (structure 3.4pt < floor) \u00b7 raw R:R 0.54 \u2192 floored 0.44",
+    "\u2465 R:R 0.44 (rank 0.44) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
     "tier 1 (alert-eligible)"
    ],
    "note": "SHADOW / informational. The TRIGGER is price breaking the bar, not the pattern. RAW candle patterns are ~null (coinflip) \u2014 only the A+ context-gated FILTERED instance is tested for edge. Tier-2 is scored to EXPOSE it, not trusted. Counts re-label; size 1\u20132%/R."
@@ -1157,7 +1125,7 @@
    "type": "bear_outside",
    "tier": 1,
    "direction": "down",
-   "idx": 188,
+   "idx": 186,
    "t": 1796619600000,
    "at_level": true,
    "location": "HVN 82.32",
@@ -1170,14 +1138,14 @@
    "filtered": false,
    "forming": false,
    "entry": 81.18,
-   "stop": 85.48,
-   "target": 80.74,
-   "risk_pts": 4.3,
-   "rr": 0.1,
-   "raw_rr": 0.12,
-   "rr_rank": 0.1,
+   "stop": 85.34,
+   "target": 77.02,
+   "risk_pts": 4.16,
+   "rr": 1.0,
+   "raw_rr": 1.13,
+   "rr_rank": 1.0,
    "atr_floored": true,
-   "atr_floor_pts": 4.3,
+   "atr_floor_pts": 4.16,
    "rr_reject": true,
    "rr_suspect": false,
    "trace": [
@@ -1185,8 +1153,8 @@
     "\u2461 trend with-trend",
     "\u2462 quality \u2713 strong",
     "\u2463 confluence NA \u2014 internals N/A",
-    "\u2464 stop ATR-FLOORED to 4.3pt (structure 3.68pt < floor) \u00b7 raw R:R 0.12 \u2192 floored 0.1",
-    "\u2465 R:R 0.1 (rank 0.1) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
+    "\u2464 stop ATR-FLOORED to 4.16pt (structure 3.68pt < floor) \u00b7 raw R:R 1.13 \u2192 floored 1.0",
+    "\u2465 R:R 1.0 (rank 1.0) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
     "tier 1 (alert-eligible)"
    ],
    "note": "SHADOW / informational. The TRIGGER is price breaking the bar, not the pattern. RAW candle patterns are ~null (coinflip) \u2014 only the A+ context-gated FILTERED instance is tested for edge. Tier-2 is scored to EXPOSE it, not trusted. Counts re-label; size 1\u20132%/R."
@@ -1195,10 +1163,10 @@
    "type": "doji",
    "tier": 2,
    "direction": "neutral",
-   "idx": 197,
+   "idx": 195,
    "t": 1797570000000,
    "at_level": true,
-   "location": "VAL 80.74",
+   "location": "VAL 81.8",
    "quality": false,
    "in_trend": true,
    "trend_tag": "with-trend",
@@ -1215,17 +1183,55 @@
    "raw_rr": null,
    "rr_rank": null,
    "atr_floored": false,
-   "atr_floor_pts": 4.3,
+   "atr_floor_pts": 4.16,
    "rr_reject": false,
    "rr_suspect": false,
    "trace": [
-    "\u2460 location VAL 80.74",
+    "\u2460 location VAL 81.8",
     "\u2461 trend with-trend",
     "\u2462 quality \u2717 weak",
     "\u2463 confluence NA \u2014 internals N/A",
     "\u2464 stop structure n/a",
     "\u2465 R:R None (rank None) \u2713",
     "tier 2 \u2014 folklore, scored not trusted, no alert"
+   ],
+   "note": "SHADOW / informational. The TRIGGER is price breaking the bar, not the pattern. RAW candle patterns are ~null (coinflip) \u2014 only the A+ context-gated FILTERED instance is tested for edge. Tier-2 is scored to EXPOSE it, not trusted. Counts re-label; size 1\u20132%/R."
+  },
+  {
+   "type": "bear_engulfing",
+   "tier": 1,
+   "direction": "down",
+   "idx": 198,
+   "t": 1798002000000,
+   "at_level": true,
+   "location": "VAL 81.8",
+   "quality": true,
+   "in_trend": true,
+   "trend_tag": "with-trend",
+   "reversal": true,
+   "confluence": "na",
+   "raw": true,
+   "filtered": false,
+   "forming": false,
+   "entry": 80.63,
+   "stop": 84.79,
+   "target": 76.47,
+   "risk_pts": 4.16,
+   "rr": 1.0,
+   "raw_rr": 1.08,
+   "rr_rank": 1.0,
+   "atr_floored": true,
+   "atr_floor_pts": 4.16,
+   "rr_reject": true,
+   "rr_suspect": false,
+   "trace": [
+    "\u2460 location VAL 81.8",
+    "\u2461 trend with-trend",
+    "\u2462 quality \u2713 strong",
+    "\u2463 confluence NA \u2014 internals N/A",
+    "\u2464 stop ATR-FLOORED to 4.16pt (structure 3.86pt < floor) \u00b7 raw R:R 1.08 \u2192 floored 1.0",
+    "\u2465 R:R 1.0 (rank 1.0) \u2014 REJECTED: below 1.5 R:R min after ATR floor",
+    "tier 1 (alert-eligible)"
    ],
    "note": "SHADOW / informational. The TRIGGER is price breaking the bar, not the pattern. RAW candle patterns are ~null (coinflip) \u2014 only the A+ context-gated FILTERED instance is tested for edge. Tier-2 is scored to EXPOSE it, not trusted. Counts re-label; size 1\u20132%/R."
   }
