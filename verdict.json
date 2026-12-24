@@ -1,16 +1,16 @@
 {
-  "timestamp": "2026-12-23T23:17:26",
+  "timestamp": "2026-12-24T07:55:16",
   "symbol": "ES",
   "display_name": "S&P 500 (ES)",
   "internals_applicable": true,
-  "es_price": 7401.75,
+  "es_price": 7441.0,
   "es_change": null,
-  "price": 7401.75,
+  "price": 7441.0,
   "change": null,
   "price_source": "ema_state 5m (IQFeed @ES#, freshest)",
-  "price_age_s": 564,
+  "price_age_s": 582,
   "internals_fresh": false,
-  "internals_age_s": 27239,
+  "internals_age_s": 58309,
   "structure_fresh": false,
   "structure_source": "feed/intraday_levels.json (IQFeed @ES# 5m)",
   "long_pct": 0.0,
@@ -22,7 +22,7 @@
       "pillar": "Confluence",
       "verdict": "HOLD",
       "confidence": 0.0,
-      "reason": "price 7401.75 not at any VP/fib level (\u00b10.1%)"
+      "reason": "price 7441.00 not at any VP/fib level (\u00b10.1%)"
     },
     {
       "name": "Breadth",
@@ -69,9 +69,9 @@
     {
       "name": "EMA_Context",
       "pillar": "EMA_Context",
-      "verdict": "LONG",
+      "verdict": "HOLD",
       "confidence": 0.0,
-      "reason": "EMA: 9>21 5m \u00b7 15m trend up \u2014 context, NON-VOTING (weight 0)"
+      "reason": "EMA: 9<21 5m \u00b7 15m trend up \u2014 context, NON-VOTING (weight 0)"
     },
     {
       "name": "FVG_Context",
@@ -85,7 +85,7 @@
       "pillar": "ICT_Context",
       "verdict": "HOLD",
       "confidence": 0.0,
-      "reason": "ICT standing down \u2014 outside killzone \u2014 context only, non-voting"
+      "reason": "ICT: bias LONG \u00b7 untapped buy-side 7456.75 \u00b7 swept 7394.25 + MSS confirmed \u2014 context, NON-VOTING (weight 0)"
     },
     {
       "name": "InsideBar_Context",
@@ -107,22 +107,22 @@
   "timeframes": {
     "5m": {
       "timeframe": "5m",
-      "long_pct": 100.0,
+      "long_pct": 0.0,
       "hold_pct": 0.0,
-      "short_pct": 0.0,
-      "price": 7451.5,
+      "short_pct": 100.0,
+      "price": 7454.75,
       "internals_fresh": false,
-      "structure_fresh": true,
+      "structure_fresh": false,
       "structure_source": "IQFeed @ES# 5m (in-guest)",
       "state": "live",
-      "bar_age_min": 7.4,
+      "bar_age_min": 475.3,
       "signals": [
         {
           "name": "Confluence",
           "pillar": "Confluence",
-          "verdict": "LONG",
+          "verdict": "SHORT",
           "confidence": 65.0,
-          "reason": "price 7451.50 at 2-method confluence (FIB+VP) near 7447.89 (support)"
+          "reason": "price 7454.75 at 2-method confluence (FIB+VP) near 7456.75 (resistance)"
         },
         {
           "name": "Breadth",
@@ -141,90 +141,9 @@
         {
           "name": "Structure",
           "pillar": "Structure",
-          "verdict": "LONG",
-          "confidence": 75.0,
-          "reason": "price 7451.50 > VWAP 7406.97, > prior_close 7380.25, > OR-high 7413.75 (intraday)"
-        },
-        {
-          "name": "SectorDivergence",
-          "pillar": "SectorDivergence",
           "verdict": "HOLD",
           "confidence": 0.0,
-          "reason": "internals stale/unavailable"
-        },
-        {
-          "name": "VIX",
-          "pillar": "Macro",
-          "verdict": "HOLD",
-          "confidence": 0.0,
-          "reason": "internals stale/unavailable"
-        },
-        {
-          "name": "SlowPillars",
-          "pillar": "SlowPillars",
-          "verdict": "HOLD",
-          "confidence": 0.0,
-          "reason": "active-T grade C active (daily cadence, low weight)"
-        }
-      ],
-      "confluence_zones": [
-        {
-          "method": "VP",
-          "label": "VAH",
-          "price": 7447.89,
-          "dist": -3.61,
-          "vp_timeframe": "daily_swing"
-        },
-        {
-          "method": "FIB",
-          "label": "C8",
-          "price": 7456.75,
-          "dist": 5.25,
-          "vp_timeframe": "daily_swing"
-        }
-      ],
-      "vp_available": true,
-      "fib_available": true
-    },
-    "15m": {
-      "timeframe": "15m",
-      "long_pct": 100.0,
-      "hold_pct": 0.0,
-      "short_pct": 0.0,
-      "price": 7451.5,
-      "internals_fresh": false,
-      "structure_fresh": true,
-      "structure_source": "IQFeed @ES# 15m (in-guest)",
-      "state": "live",
-      "bar_age_min": 2.4,
-      "signals": [
-        {
-          "name": "Confluence",
-          "pillar": "Confluence",
-          "verdict": "LONG",
-          "confidence": 30.0,
-          "reason": "price 7451.50 at 1-method confluence (VP) near 7444.96 (support)"
-        },
-        {
-          "name": "Breadth",
-          "pillar": "Breadth",
-          "verdict": "HOLD",
-          "confidence": 0.0,
-          "reason": "internals stale/unavailable \u2014 cannot vote"
-        },
-        {
-          "name": "TickMomentum",
-          "pillar": "Internals",
-          "verdict": "HOLD",
-          "confidence": 0.0,
-          "reason": "internals stale/unavailable \u2014 cannot vote"
-        },
-        {
-          "name": "Structure",
-          "pillar": "Structure",
-          "verdict": "LONG",
-          "confidence": 75.0,
-          "reason": "price 7451.50 > VWAP 7405.99, > prior_close 7380.25, > OR-high 7413.75 (intraday)"
+          "reason": "structure unavailable"
         },
         {
           "name": "SectorDivergence",
@@ -252,32 +171,46 @@
         {
           "method": "VP",
           "label": "HVN",
-          "price": 7444.96,
-          "dist": -6.54,
+          "price": 7452.6,
+          "dist": -2.15,
+          "vp_timeframe": "daily_swing"
+        },
+        {
+          "method": "VP",
+          "label": "LVN",
+          "price": 7449.96,
+          "dist": -4.79,
+          "vp_timeframe": "daily_swing"
+        },
+        {
+          "method": "FIB",
+          "label": "C8",
+          "price": 7456.75,
+          "dist": 2.0,
           "vp_timeframe": "daily_swing"
         }
       ],
       "vp_available": true,
       "fib_available": true
     },
-    "60m": {
-      "timeframe": "60m",
-      "long_pct": 100.0,
-      "hold_pct": 0.0,
+    "15m": {
+      "timeframe": "15m",
+      "long_pct": 0.0,
+      "hold_pct": 100.0,
       "short_pct": 0.0,
-      "price": 7450.25,
+      "price": 7454.75,
       "internals_fresh": false,
-      "structure_fresh": true,
-      "structure_source": "IQFeed @ES# 60m (in-guest)",
-      "state": "live",
-      "bar_age_min": 17.4,
+      "structure_fresh": false,
+      "structure_source": "IQFeed @ES# 15m (in-guest)",
+      "state": "frozen",
+      "bar_age_min": 475.3,
       "signals": [
         {
           "name": "Confluence",
           "pillar": "Confluence",
           "verdict": "HOLD",
           "confidence": 0.0,
-          "reason": "price 7450.25 not at any VP/fib level (\u00b10.1%)"
+          "reason": "price 7454.75 not at any VP/fib level (\u00b10.1%)"
         },
         {
           "name": "Breadth",
@@ -296,9 +229,75 @@
         {
           "name": "Structure",
           "pillar": "Structure",
-          "verdict": "LONG",
-          "confidence": 50.0,
-          "reason": "price 7450.25 > VWAP 7402.94 & prior_close 7371.75 (intraday)"
+          "verdict": "HOLD",
+          "confidence": 0.0,
+          "reason": "structure unavailable"
+        },
+        {
+          "name": "SectorDivergence",
+          "pillar": "SectorDivergence",
+          "verdict": "HOLD",
+          "confidence": 0.0,
+          "reason": "internals stale/unavailable"
+        },
+        {
+          "name": "VIX",
+          "pillar": "Macro",
+          "verdict": "HOLD",
+          "confidence": 0.0,
+          "reason": "internals stale/unavailable"
+        },
+        {
+          "name": "SlowPillars",
+          "pillar": "SlowPillars",
+          "verdict": "HOLD",
+          "confidence": 0.0,
+          "reason": "active-T grade C active (daily cadence, low weight)"
+        }
+      ],
+      "confluence_zones": [],
+      "vp_available": true,
+      "fib_available": true
+    },
+    "60m": {
+      "timeframe": "60m",
+      "long_pct": 0.0,
+      "hold_pct": 100.0,
+      "short_pct": 0.0,
+      "price": 7454.75,
+      "internals_fresh": false,
+      "structure_fresh": false,
+      "structure_source": "IQFeed @ES# 60m (in-guest)",
+      "state": "frozen",
+      "bar_age_min": 475.3,
+      "signals": [
+        {
+          "name": "Confluence",
+          "pillar": "Confluence",
+          "verdict": "HOLD",
+          "confidence": 0.0,
+          "reason": "price 7454.75 not at any VP/fib level (\u00b10.1%)"
+        },
+        {
+          "name": "Breadth",
+          "pillar": "Breadth",
+          "verdict": "HOLD",
+          "confidence": 0.0,
+          "reason": "internals stale/unavailable \u2014 cannot vote"
+        },
+        {
+          "name": "TickMomentum",
+          "pillar": "Internals",
+          "verdict": "HOLD",
+          "confidence": 0.0,
+          "reason": "internals stale/unavailable \u2014 cannot vote"
+        },
+        {
+          "name": "Structure",
+          "pillar": "Structure",
+          "verdict": "HOLD",
+          "confidence": 0.0,
+          "reason": "structure unavailable"
         },
         {
           "name": "SectorDivergence",
@@ -331,7 +330,7 @@
       "long_pct": 100.0,
       "hold_pct": 0.0,
       "short_pct": 0.0,
-      "price": 7451.75,
+      "price": 7458.75,
       "internals_fresh": false,
       "structure_fresh": true,
       "structure_source": "polygon ES daily",
@@ -343,7 +342,7 @@
           "pillar": "Confluence",
           "verdict": "HOLD",
           "confidence": 0.0,
-          "reason": "price 7451.75 not at any VP/fib level (\u00b10.1%)"
+          "reason": "price 7458.75 not at any VP/fib level (\u00b10.1%)"
         },
         {
           "name": "Breadth",
@@ -364,7 +363,7 @@
           "pillar": "Structure",
           "verdict": "LONG",
           "confidence": 45.0,
-          "reason": "price 7451.75 > prior_close 7441.50 (daily fallback)"
+          "reason": "price 7458.75 > prior_close 7441.50 (daily fallback)"
         },
         {
           "name": "SectorDivergence",
