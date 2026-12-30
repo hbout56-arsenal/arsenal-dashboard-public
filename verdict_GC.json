@@ -1,28 +1,28 @@
 {
-  "timestamp": "2026-12-30T14:08:09",
+  "timestamp": "2026-12-30T14:17:40",
   "symbol": "GC",
   "display_name": "Gold (GC)",
   "internals_applicable": false,
-  "es_price": 3528.6,
-  "es_change": -26.8,
-  "price": 3528.6,
-  "change": -26.8,
+  "es_price": 3539.8,
+  "es_change": -15.6,
+  "price": 3539.8,
+  "change": -15.6,
   "price_source": "IQFeed HIX @GC# 5m (in-guest)",
   "price_age_s": null,
   "internals_fresh": null,
   "internals_age_s": null,
-  "structure_fresh": false,
+  "structure_fresh": true,
   "structure_source": "IQFeed HIX @GC# 5m (in-guest)",
-  "long_pct": 100.0,
+  "long_pct": 0.0,
   "hold_pct": 0.0,
-  "short_pct": 0.0,
+  "short_pct": 100.0,
   "signals": [
     {
       "name": "Confluence",
       "pillar": "Confluence",
-      "verdict": "LONG",
-      "confidence": 65.0,
-      "reason": "price 3528.60 at 2-method confluence (FIB+TIME+PRICE) near 3525.56 (support)"
+      "verdict": "HOLD",
+      "confidence": 0.0,
+      "reason": "price 3539.80 not at any VP/fib level (\u00b10.1%)"
     },
     {
       "name": "Breadth",
@@ -41,9 +41,9 @@
     {
       "name": "Structure",
       "pillar": "Structure",
-      "verdict": "HOLD",
-      "confidence": 0.0,
-      "reason": "structure unavailable"
+      "verdict": "SHORT",
+      "confidence": 75.0,
+      "reason": "price 3539.80 < VWAP 3543.99, < prior_close 3555.40, < OR-low 3550.80 (intraday)"
     },
     {
       "name": "SectorDivergence",
@@ -67,22 +67,7 @@
       "reason": "not applicable to Gold (GC) \u2014 equity breadth only"
     }
   ],
-  "confluence_zones": [
-    {
-      "method": "FIB",
-      "label": "C3",
-      "price": 3525.56,
-      "dist": -3.04,
-      "vp_timeframe": "daily_swing"
-    },
-    {
-      "method": "TIME+PRICE",
-      "label": "coincidence",
-      "price": 3525.56,
-      "dist": -3.04,
-      "vp_timeframe": "daily_swing"
-    }
-  ],
+  "confluence_zones": [],
   "vp_available": true,
   "fib_available": true,
   "config_hash": "d00618625e98",
@@ -92,15 +77,22 @@
   "disclaimer": "Context meter, not a trade trigger. Price breaking structure is the trigger. Confluence/internals inform; they don't fill orders.",
   "guidance": {
     "active": true,
-    "direction": "LONG",
+    "direction": "SHORT",
     "threshold": 100,
     "engine": "confluence",
-    "entry": 3528.6,
-    "levels_incomplete": true,
-    "note": "no invalidation level within risk range (<= 1345.57 pts) \u2014 cannot ground a stop",
-    "stop": null,
-    "R": null,
-    "stop_trace": null,
-    "context_level": null
+    "entry": 3539.8,
+    "stop": 3758.64,
+    "t1": 0.0,
+    "t2": null,
+    "R": 218.84,
+    "rr": 16.18,
+    "stop_basis": "confluence",
+    "target_basis": "single-source",
+    "levels_source": "confluence engine",
+    "coarse": false,
+    "grade": "A+",
+    "stop_trace": "confluence x3: vp 3689.96, swing-pivot 3739.1, fib-cluster 3745.93",
+    "t1_trace": "single-source: swing-pivot 0.0 only",
+    "t2_trace": null
   }
 }
