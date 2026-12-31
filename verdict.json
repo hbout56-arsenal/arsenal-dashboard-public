@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-30T18:23:34",
+  "timestamp": "2026-12-30T19:03:19",
   "symbol": "ES",
   "display_name": "S&P 500 (ES)",
   "internals_applicable": true,
@@ -10,7 +10,7 @@
   "price_source": "intraday_levels 'last' (stale \u2014 no fresher IQFeed pull)",
   "price_age_s": null,
   "internals_fresh": false,
-  "internals_age_s": 8314,
+  "internals_age_s": 10699,
   "structure_fresh": false,
   "structure_source": "feed/intraday_levels.json (IQFeed @ES# 5m)",
   "long_pct": 0.0,
@@ -71,7 +71,7 @@
       "pillar": "EMA_Context",
       "verdict": "HOLD",
       "confidence": 0.0,
-      "reason": "EMA: 9>21 5m \u00b7 15m trend down \u2014 context, NON-VOTING (weight 0)"
+      "reason": "EMA DARK (VM down/off-hrs) \u2014 context only, non-voting"
     },
     {
       "name": "FVG_Context",
@@ -85,7 +85,7 @@
       "pillar": "ICT_Context",
       "verdict": "HOLD",
       "confidence": 0.0,
-      "reason": "ICT standing down \u2014 outside killzone \u2014 context only, non-voting"
+      "reason": "ICT: bias SHORT \u00b7 untapped sell-side 7380.25 \u00b7 swept 7472.25 + MSS confirmed \u2014 context, NON-VOTING (weight 0)"
     },
     {
       "name": "InsideBar_Context",
@@ -107,15 +107,15 @@
   "timeframes": {
     "5m": {
       "timeframe": "5m",
-      "long_pct": 30.8,
-      "hold_pct": 69.2,
+      "long_pct": 100.0,
+      "hold_pct": 0.0,
       "short_pct": 0.0,
       "price": 7387.5,
       "internals_fresh": false,
-      "structure_fresh": true,
+      "structure_fresh": false,
       "structure_source": "IQFeed @ES# 5m (in-guest)",
       "state": "live",
-      "bar_age_min": 18.6,
+      "bar_age_min": 58.3,
       "signals": [
         {
           "name": "Confluence",
@@ -141,9 +141,9 @@
         {
           "name": "Structure",
           "pillar": "Structure",
-          "verdict": "SHORT",
-          "confidence": 75.0,
-          "reason": "price 7387.50 < VWAP 7404.94, < prior_close 7451.50, < OR-low 7448.25 (intraday)"
+          "verdict": "HOLD",
+          "confidence": 0.0,
+          "reason": "structure unavailable"
         },
         {
           "name": "SectorDivergence",
@@ -200,10 +200,10 @@
       "short_pct": 100.0,
       "price": 7387.5,
       "internals_fresh": false,
-      "structure_fresh": true,
+      "structure_fresh": false,
       "structure_source": "IQFeed @ES# 15m (in-guest)",
       "state": "live",
-      "bar_age_min": 8.6,
+      "bar_age_min": 48.3,
       "signals": [
         {
           "name": "Confluence",
@@ -229,9 +229,9 @@
         {
           "name": "Structure",
           "pillar": "Structure",
-          "verdict": "SHORT",
-          "confidence": 75.0,
-          "reason": "price 7387.50 < VWAP 7405.27, < prior_close 7454.25, < OR-low 7448.25 (intraday)"
+          "verdict": "HOLD",
+          "confidence": 0.0,
+          "reason": "structure unavailable"
         },
         {
           "name": "SectorDivergence",
@@ -270,21 +270,21 @@
     "60m": {
       "timeframe": "60m",
       "long_pct": 0.0,
-      "hold_pct": 100.0,
-      "short_pct": 0.0,
-      "price": 7386.0,
+      "hold_pct": 0.0,
+      "short_pct": 100.0,
+      "price": 7387.5,
       "internals_fresh": false,
-      "structure_fresh": false,
+      "structure_fresh": true,
       "structure_source": "IQFeed @ES# 60m (in-guest)",
-      "state": "frozen",
-      "bar_age_min": 83.6,
+      "state": "live",
+      "bar_age_min": 3.3,
       "signals": [
         {
           "name": "Confluence",
           "pillar": "Confluence",
           "verdict": "HOLD",
           "confidence": 0.0,
-          "reason": "price 7386.00 not at any VP/fib level (\u00b10.1%)"
+          "reason": "price 7387.50 not at any VP/fib level (\u00b10.1%)"
         },
         {
           "name": "Breadth",
@@ -303,9 +303,9 @@
         {
           "name": "Structure",
           "pillar": "Structure",
-          "verdict": "HOLD",
-          "confidence": 0.0,
-          "reason": "structure unavailable"
+          "verdict": "SHORT",
+          "confidence": 50.0,
+          "reason": "price 7387.50 < VWAP 7408.80 & prior_close 7449.25 (intraday)"
         },
         {
           "name": "SectorDivergence",
