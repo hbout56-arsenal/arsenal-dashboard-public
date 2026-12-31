@@ -1,28 +1,28 @@
 {
-  "timestamp": "2026-12-30T22:25:59",
+  "timestamp": "2026-12-30T22:33:21",
   "symbol": "ES",
   "display_name": "S&P 500 (ES)",
   "internals_applicable": true,
-  "es_price": 7389.75,
+  "es_price": 7368.25,
   "es_change": null,
-  "price": 7389.75,
+  "price": 7368.25,
   "change": null,
-  "price_source": "ema_state 5m (IQFeed @ES#, freshest)",
-  "price_age_s": 690,
+  "price_source": "intraday_levels 'last' (stale \u2014 no fresher IQFeed pull)",
+  "price_age_s": null,
   "internals_fresh": false,
-  "internals_age_s": 22858,
+  "internals_age_s": 23301,
   "structure_fresh": false,
   "structure_source": "feed/intraday_levels.json (IQFeed @ES# 5m)",
-  "long_pct": 100.0,
-  "hold_pct": 0.0,
+  "long_pct": 0.0,
+  "hold_pct": 100.0,
   "short_pct": 0.0,
   "signals": [
     {
       "name": "Confluence",
       "pillar": "Confluence",
-      "verdict": "LONG",
-      "confidence": 65.0,
-      "reason": "price 7389.75 at 2-method confluence (FIB+TIME+PRICE) near 7386.89 (support)"
+      "verdict": "HOLD",
+      "confidence": 0.0,
+      "reason": "price 7368.25 not at any VP/fib level (\u00b10.1%)"
     },
     {
       "name": "Breadth",
@@ -85,7 +85,7 @@
       "pillar": "ICT_Context",
       "verdict": "HOLD",
       "confidence": 0.0,
-      "reason": "ICT standing down \u2014 outside killzone \u2014 context only, non-voting"
+      "reason": "ICT: bias SHORT \u00b7 untapped buy-side 7393.5 \u00b7 swept 7480.75 + MSS confirmed \u2014 context, NON-VOTING (weight 0)"
     },
     {
       "name": "InsideBar_Context",
@@ -95,22 +95,7 @@
       "reason": "Inside Bar: no A+ coil near price \u2014 context, NON-VOTING (weight 0)"
     }
   ],
-  "confluence_zones": [
-    {
-      "method": "FIB",
-      "label": "C3",
-      "price": 7386.89,
-      "dist": -2.86,
-      "vp_timeframe": "daily_swing"
-    },
-    {
-      "method": "TIME+PRICE",
-      "label": "coincidence",
-      "price": 7386.89,
-      "dist": -2.86,
-      "vp_timeframe": "daily_swing"
-    }
-  ],
+  "confluence_zones": [],
   "vp_available": true,
   "fib_available": true,
   "config_hash": "d00618625e98",
@@ -130,7 +115,7 @@
       "structure_fresh": false,
       "structure_source": "IQFeed @ES# 5m (in-guest)",
       "state": "live",
-      "bar_age_min": 21.0,
+      "bar_age_min": 28.4,
       "signals": [
         {
           "name": "Confluence",
@@ -218,7 +203,7 @@
       "structure_fresh": true,
       "structure_source": "IQFeed @ES# 15m (in-guest)",
       "state": "live",
-      "bar_age_min": 11.0,
+      "bar_age_min": 18.4,
       "signals": [
         {
           "name": "Confluence",
@@ -292,7 +277,7 @@
       "structure_fresh": false,
       "structure_source": "IQFeed @ES# 60m (in-guest)",
       "state": "frozen",
-      "bar_age_min": 26.0,
+      "bar_age_min": 33.4,
       "signals": [
         {
           "name": "Confluence",
@@ -431,23 +416,6 @@
     }
   },
   "guidance": {
-    "active": true,
-    "direction": "LONG",
-    "threshold": 100,
-    "engine": "confluence",
-    "entry": 7389.75,
-    "stop": 6894.03,
-    "t1": 8143.72,
-    "t2": null,
-    "R": 495.72,
-    "rr": 1.52,
-    "stop_basis": "confluence",
-    "target_basis": "single-source",
-    "levels_source": "confluence engine",
-    "coarse": false,
-    "grade": "A",
-    "stop_trace": "confluence x3: swing-pivot 6922.25, vp 6971.62, fib-cluster 6980.65",
-    "t1_trace": "single-source: fib-cluster 8143.72 only",
-    "t2_trace": null
+    "active": false
   }
 }
